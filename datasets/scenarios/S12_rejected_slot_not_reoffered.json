@@ -1,0 +1,52 @@
+{
+  "id": "S12",
+  "slug": "rejected_slot_not_reoffered",
+  "title": "A slot the doctor rejected is never offered again for that request",
+  "demonstrates": "Rejection memory: the (doctor, slot) pair is excluded, so the engine proposes the next slot.",
+  "now": "2026-11-16T08:00",
+  "doctors": [
+    {
+      "id": 1,
+      "name": "Aarav Mehta",
+      "specialty_id": 1,
+      "specialty": "Cardiology"
+    }
+  ],
+  "blocks": [
+    {
+      "doctor_id": 1,
+      "day_of_week": 1,
+      "start": "09:00",
+      "end": "13:00"
+    }
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "patient_id": 101,
+      "specialty_id": 1,
+      "preferred_date": "2026-11-17",
+      "window_start": "09:00",
+      "window_end": "11:00",
+      "duration_minutes": 30,
+      "flexibility_days": 0,
+      "urgency": "high",
+      "waited_hours": 5,
+      "excluded": [
+        [
+          1,
+          "2026-11-17T09:00"
+        ]
+      ]
+    }
+  ],
+  "expect": {
+    "placements": {
+      "1": {
+        "doctor_id": 1,
+        "start": "2026-11-17T09:15",
+        "rank": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+full_name,email,specialty,years_experience,weekdays,blocks,source
+Aarav Mehta,aarav.mehta@khushi.health,Cardiology,14,Mon Tue Wed Thu Fri,09:00-13:00 14:00-17:00,seed
+Priya Nair,priya.nair@khushi.health,Cardiology,9,Mon Wed Fri,14:00-17:00,seed
+Rohan Iyer,rohan.iyer@khushi.health,Dermatology,11,Tue Thu,09:00-13:00 14:00-17:00,seed
+Meera Kapoor,meera.kapoor@khushi.health,Pediatrics,12,Mon Tue Wed Thu Fri,09:00-13:00,seed
+Sanjay Rao,sanjay.rao@khushi.health,Orthopedics,16,Mon Tue Thu Fri,09:00-13:00 14:00-17:00,seed
+Anika Sharma,anika.sharma@khushi.health,Neurology,8,Tue Wed Thu,09:00-13:00 14:00-17:00,seed
+Vikram Desai,vikram.desai@khushi.health,General Medicine,10,Mon Tue Wed Thu Fri,09:00-13:00 14:00-17:00,seed
+Leela Menon,leela.menon@khushi.health,General Medicine,6,Mon Wed Fri,09:00-13:00,seed
+Farah Siddiqui,farah.siddiqui@khushi.health,General Medicine,13,Mon Tue Wed Thu Fri,09:00-13:00 14:00-17:00,dataset
+Arjun Bhat,arjun.bhat@khushi.health,General Medicine,7,Mon Tue Thu Fri,09:00-13:00 14:00-17:00,dataset
+Neha Kulkarni,neha.kulkarni@khushi.health,General Medicine,4,Tue Wed Thu,14:00-17:00,dataset
+Kavya Pillai,kavya.pillai@khushi.health,Pediatrics,9,Mon Tue Wed Thu Fri,14:00-17:00,dataset
+Imran Qureshi,imran.qureshi@khushi.health,Pediatrics,15,Tue Thu,09:00-13:00 14:00-17:00,dataset
+Tara Fernandes,tara.fernandes@khushi.health,Orthopedics,11,Mon Wed Fri,09:00-13:00 14:00-17:00,dataset
+Nikhil Chawla,nikhil.chawla@khushi.health,Orthopedics,5,Tue Thu,09:00-13:00,dataset
+Zoya Mirza,zoya.mirza@khushi.health,Dermatology,8,Mon Wed Fri,09:00-13:00,dataset

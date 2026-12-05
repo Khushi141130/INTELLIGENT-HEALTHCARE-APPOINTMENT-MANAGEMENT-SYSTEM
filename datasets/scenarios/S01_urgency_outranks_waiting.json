@@ -1,0 +1,65 @@
+{
+  "id": "S01",
+  "slug": "urgency_outranks_waiting",
+  "title": "Critical patient beats a long-waiting routine patient for the only slot",
+  "demonstrates": "Urgency carries 50% of the score: a critical request submitted 2 hours ago outranks a routine request that has waited 6 days.",
+  "now": "2026-11-16T08:00",
+  "doctors": [
+    {
+      "id": 1,
+      "name": "Aarav Mehta",
+      "specialty_id": 1,
+      "specialty": "Cardiology"
+    }
+  ],
+  "blocks": [
+    {
+      "doctor_id": 1,
+      "day_of_week": 1,
+      "start": "09:00",
+      "end": "13:00"
+    }
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "patient_id": 101,
+      "specialty_id": 1,
+      "preferred_date": "2026-11-17",
+      "window_start": "09:00",
+      "window_end": "09:30",
+      "duration_minutes": 30,
+      "flexibility_days": 0,
+      "urgency": "low",
+      "waited_hours": 144
+    },
+    {
+      "id": 2,
+      "patient_id": 102,
+      "specialty_id": 1,
+      "preferred_date": "2026-11-17",
+      "window_start": "09:00",
+      "window_end": "09:30",
+      "duration_minutes": 30,
+      "flexibility_days": 0,
+      "urgency": "critical",
+      "waited_hours": 2
+    }
+  ],
+  "expect": {
+    "placements": {
+      "2": {
+        "doctor_id": 1,
+        "start": "2026-11-17T09:00",
+        "rank": 1
+      },
+      "1": null
+    },
+    "reason_contains": {
+      "1": "taken by requests with a higher priority score"
+    },
+    "total_score": {
+      "2": 70.36
+    }
+  }
+}

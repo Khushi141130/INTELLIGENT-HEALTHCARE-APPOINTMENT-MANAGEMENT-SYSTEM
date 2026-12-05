@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jeevan HealthCare design diagrams</title>
+<style>
+  :root {
+    --navy: #2f4668; --blue: #1f63c6; --blue-bg: #eaf1fc; --amber: #b7791f; --amber-bg: #fdf5e3;
+    --green: #2f855a; --green-bg: #e7f5ec; --red: #b83232; --red-bg: #fdeaea; --violet: #6b46c1;
+    --violet-bg: #f1ecfb; --ink: #1b2330; --ink2: #4a5568; --line: #9aa5b5; --gray-bg: #f3f4f6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; font-family: "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+  .diagram { width: 1600px; padding: 28px 32px; background: #fff; }
+  .diagram + .diagram { margin-top: 40px; }
+  h2 { margin: 0 0 18px; font-size: 22px; color: var(--navy); }
+  .row { display: flex; gap: 16px; align-items: stretch; }
+  .col { display: flex; flex-direction: column; gap: 12px; }
+  .layer { border: 2px solid var(--blue); border-radius: 14px; background: var(--blue-bg); padding: 14px 16px 16px; }
+  .layer.engine { border-color: var(--amber); background: var(--amber-bg); }
+  .layer.data { border-color: var(--violet); background: var(--violet-bg); }
+  .layer.test { border-color: var(--green); background: var(--green-bg); }
+  .layer.gray { border-color: var(--line); background: var(--gray-bg); }
+  .layer.red { border-color: var(--red); background: var(--red-bg); }
+  .ltitle { font-weight: 700; font-size: 16px; color: var(--navy); margin-bottom: 10px; display: flex; justify-content: space-between; gap: 12px; }
+  .ltitle span { font-weight: 400; color: var(--ink2); font-size: 13px; }
+  .box { background: #fff; border: 1.5px solid #8796ac; border-radius: 10px; padding: 9px 11px; font-size: 13px; line-height: 1.35; flex: 1; }
+  .box b { display: block; font-size: 13.5px; margin-bottom: 3px; color: var(--ink); }
+  .box code, .mono { font-family: Menlo, Consolas, monospace; font-size: 11.5px; color: #334; }
+  .box.dash { border-style: dashed; background: #fafafa; }
+  .box.hi { border-color: var(--green); background: #f4fbf6; }
+  .box.warn { border-color: var(--red); background: #fff7f7; }
+  .arrow { text-align: center; font-size: 13px; color: var(--ink2); padding: 4px 0; }
+  .arrow .a { font-size: 22px; line-height: 1; color: var(--navy); }
+  .actor { background: var(--navy); color: #fff; border-radius: 12px; padding: 10px 14px; font-size: 14px; flex: 1; text-align: center; }
+  .actor small { display: block; color: #d6deea; font-size: 12px; margin-top: 2px; }
+  .pill { display: inline-block; border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 700; margin-left: 4px; }
+  .pill.g { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
+  .pill.r { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
+  .pill.a { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber); }
+  .legend { display: flex; gap: 22px; font-size: 13px; color: var(--ink2); margin-top: 16px; align-items: center; flex-wrap: wrap; }
+  .sw { display: inline-block; width: 16px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; border: 2px solid; }
+  table.uc { border-collapse: separate; border-spacing: 0 10px; width: 100%; font-size: 13px; }
+  table.uc th { text-align: left; color: var(--navy); font-size: 15px; padding: 0 8px; }
+  table.uc td { vertical-align: top; padding: 0 8px; }
+  table.uc td .box { height: 100%; }
+  .flow { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1.25fr 34px 1fr; align-items: center; }
+  .flow .arr { text-align: center; font-size: 24px; color: var(--navy); }
+</style>
+</head>
+<body>
+
+<!-- ================================================================ B1 architecture -->
+<section class="diagram" id="b1_architecture">
+  <h2>Solution architecture: layers, modules, protocols and controls</h2>
+  <div class="row">
+    <div class="actor">Patient<small>book, track, cancel, view proposals</small></div>
+    <div class="actor">Doctor<small>availability, accept or reject, complete visits</small></div>
+    <div class="actor">Administrator<small>queue, run scheduler, confirm, override, users, audit</small></div>
+  </div>
+  <div class="arrow"><div class="a">&#8595;</div>Browser (Chrome, Safari, Edge; desktop and phone layouts)</div>
+
+  <div class="layer">
+    <div class="ltitle">Presentation layer: React 18 single-page application <span>Vite 5 dev server, port 5173 · Tailwind CSS 3 · Recharts 2 · Lucide icons</span></div>
+    <div class="row">
+      <div class="box"><b>Routing and guards</b>React Router 6. <code>RequireRole</code> sends each role to its own pages; <code>GuestOnly</code> for login and register; return-to-page after sign-in.</div>
+      <div class="box"><b>State (React Context)</b><code>AuthContext</code> (user, JWT in localStorage), <code>ThemeContext</code> (light or dark), <code>ToastContext</code> (notifications).</div>
+      <div class="box"><b>Pages (17)</b>Login, Register · Patient: dashboard, book, my appointments, recommendations · Doctor: 5 pages · Admin: 6 pages.</div>
+      <div class="box"><b>Shared components</b><code>AppShell</code> (sidebar, mobile drawer), <code>Recommendation</code> (weighted score bar and reason), <code>OverrideModal</code>, form controls in <code>ui.jsx</code>.</div>
+      <div class="box"><b>API client</b><code>api/client.js</code>: fetch wrapper, adds <code>Authorization: Bearer</code>, parses errors, signs out on 401. <code>useFetch</code> hook.</div>
+    </div>
+  </div>
+  <div class="arrow"><div class="a">&#8597;</div>HTTP + JSON, REST under <span class="mono">/api</span> (45 endpoints; Vite proxies <span class="mono">/api</span> to port 8000; CORS allow-list) · JWT bearer token on every call except register and login</div>
+
+  <div class="row">
+    <div class="layer" style="flex: 3">
+      <div class="ltitle">Application layer: FastAPI on Uvicorn <span>port 8000 · OpenAPI docs at /docs · Python 3.12</span></div>
+      <div class="row">
+        <div class="box"><b>Routers (45 routes)</b><code>auth</code> 3 · <code>lookup</code> 2 · <code>patient</code> 6 · <code>doctor</code> 11 · <code>admin</code> 23</div>
+        <div class="box"><b>Security dependencies</b><code>deps.py</code>: <code>get_current_user</code> (401), <code>require_roles</code> (403), <code>current_patient</code> / <code>current_doctor</code> ownership (404 on others' records)</div>
+        <div class="box"><b>Validation</b><code>schemas.py</code> (Pydantic 2): dates, 15-minute durations, window longer than the visit, required reasons (422)</div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div class="box"><b>Credentials</b><code>security.py</code>: bcrypt password hashes; HS256 JWT with user id, role and 8-hour expiry; secret from <code>SECRET_KEY</code></div>
+        <div class="box"><b>Workflow services</b><code>services.py</code>: <code>run_and_persist</code>, <code>confirm_recommendation</code> (rechecks <code>slot_is_free</code>, 409 on clash), <code>reject_recommendation</code>, <code>cancel_*</code>, <code>override_schedule</code></div>
+        <div class="box"><b>Audit</b><code>audit.py</code>: one row per write with actor, role, action, record and JSON details; never edited</div>
+      </div>
+    </div>
+    <div class="layer engine" style="flex: 1.25">
+      <div class="ltitle">Scheduling engine <span>scheduler.py</span></div>
+      <div class="col">
+        <div class="box"><b>Pure Python module</b>No database or web imports; plain data classes in, decisions out. Unit-tested alone.</div>
+        <div class="box"><b>1 Hard constraints</b>specialty, availability, window and flexible days, duration on a 15-minute grid, future, not rejected, no doctor or patient overlap</div>
+        <div class="box"><b>2-3 Score and rank</b>0.50 U + 0.30 W + 0.20 A; greedy; ties: oldest, then lowest ID</div>
+        <div class="box"><b>4 Explain</b><code>build_reason</code> / <code>explain_unschedulable</code></div>
+      </div>
+    </div>
+  </div>
+  <div class="arrow"><div class="a">&#8597;</div>SQLAlchemy 2 ORM sessions and transactions (<span class="mono">database.py</span> turns on SQLite foreign keys)</div>
+
+  <div class="row">
+    <div class="layer data" style="flex: 2">
+      <div class="ltitle">Persistence layer <span>SQLite file khushi_healthcare.db · DATABASE_URL can point to PostgreSQL</span></div>
+      <div class="row">
+        <div class="box"><b>Accounts</b>users, patients, doctors, specialties</div>
+        <div class="box"><b>Scheduling</b>availability, appointment_requests, scheduling_recommendations, appointments</div>
+        <div class="box"><b>Accountability</b>audit_logs (actor, action, entity, details JSON, time)</div>
+      </div>
+    </div>
+    <div class="layer test" style="flex: 2">
+      <div class="ltitle">Quality and evidence <span>not shipped to users</span></div>
+      <div class="row">
+        <div class="box"><b>Unit tests</b>16 pytest tests of the engine</div>
+        <div class="box"><b>Scenarios</b>16 known-answer engine scenarios</div>
+        <div class="box"><b>E2E</b>46 Playwright browser and API tests on an isolated stack</div>
+        <div class="box"><b>Evaluation</b>baseline comparison, scaling, API timing</div>
+      </div>
+    </div>
+  </div>
+  <div class="legend">
+    <span><i class="sw" style="border-color:var(--blue);background:var(--blue-bg)"></i>application code</span>
+    <span><i class="sw" style="border-color:var(--amber);background:var(--amber-bg)"></i>independent engine</span>
+    <span><i class="sw" style="border-color:var(--violet);background:var(--violet-bg)"></i>stored data</span>
+    <span><i class="sw" style="border-color:var(--green);background:var(--green-bg)"></i>tests and evaluation</span>
+  </div>
+</section>
+
+<!-- ================================================================ B2 environments -->
+<section class="diagram" id="b2_environments">
+  <h2>Run-time and test environments (all local, three separate databases)</h2>
+  <div class="row">
+    <div class="layer" style="flex:1">
+      <div class="ltitle">Demo stack <span>used in the presentation</span></div>
+      <div class="col">
+        <div class="box"><b>Web: Vite on :5173</b>proxies <code>/api</code> to :8000</div>
+        <div class="box"><b>API: Uvicorn on :8000</b><code>--reload</code>; seeds demo accounts on first start</div>
+        <div class="box"><b>DB: backend/khushi_healthcare.db</b>Khushi Clinic dataset loaded with <code>load_dataset.py --reset</code>; backup written to <code>backend/backups/</code> first</div>
+      </div>
+    </div>
+    <div class="layer test" style="flex:1">
+      <div class="ltitle">End-to-end test stack <span>npm test in e2e/</span></div>
+      <div class="col">
+        <div class="box"><b>Playwright Test 1.65 + Chromium</b>1 worker, traces and video on failure</div>
+        <div class="box"><b>Web on :5180 · API on :8100</b>started by the test runner with their own secret and CORS list</div>
+        <div class="box"><b>DB: e2e/.tmp/e2e.db</b>deleted and rebuilt before every run; never touches the demo data</div>
+      </div>
+    </div>
+    <div class="layer engine" style="flex:1">
+      <div class="ltitle">Offline evaluation <span>datasets/tools/</span></div>
+      <div class="col">
+        <div class="box"><b>Engine called directly</b><code>run_scenarios.py</code>, <code>compare_baselines.py</code>, <code>benchmark.py</code></div>
+        <div class="box"><b>API timing on :8200</b><code>measure_api.py</code> loads the dataset into a throwaway copy, then times the real endpoints</div>
+        <div class="box"><b>Outputs</b>CSV, JSON, SHA-256 checksums and figures in <code>datasets/results/</code></div>
+      </div>
+    </div>
+    <div class="layer gray" style="flex:0.8">
+      <div class="ltitle">Developer tooling</div>
+      <div class="col">
+        <div class="box"><b>Playwright MCP 0.0.85</b>registered in <code>.mcp.json</code> for browser automation during development</div>
+        <div class="box"><b>Screenshots</b><code>e2e/tools/capture_screenshots.mjs</code> on a private copy</div>
+        <div class="box dash"><b>Not used</b>no cloud hosting, no real patient data, no email or SMS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ B7 use vs abuse -->
+<section class="diagram" id="b7_use_abuse">
+  <h2>Use cases versus abuse cases, with the control and the test that exercises it</h2>
+  <table class="uc">
+    <tr><th style="width:24%">Use case</th><th style="width:24%">Abuse case</th><th style="width:27%">Control in the design</th><th style="width:25%">Executed test</th></tr>
+    <tr><td><div class="box">UC-01 Patient submits and tracks a request</div></td><td><div class="box warn">AC-1 Reads another patient's request</div></td><td><div class="box">Ownership check in <code>current_patient</code>; others' records return 404</div></td><td><div class="box hi">06-api: "a patient cannot read another patient's request (404)" <span class="pill g">pass</span></div></td></tr>
+    <tr><td><div class="box">UC-04 Doctor accepts or rejects a recommendation</div></td><td><div class="box warn">AC-2 Calls an administrator endpoint as a patient or doctor</div></td><td><div class="box"><code>require_roles</code> on every protected route; React guards are only a convenience</div></td><td><div class="box hi">06-api "roles are enforced (403)"; 01-auth "roles cannot open each other's pages" <span class="pill g">pass</span></div></td></tr>
+    <tr><td><div class="box">UC-05 Admin runs the scheduler and reads the explanation</div></td><td><div class="box warn">AC-3 Forces an overlapping or double-booked slot</div></td><td><div class="box">Overlap check in the engine and again in <code>slot_is_free</code> before any appointment is written (409)</div></td><td><div class="box hi">06-api "override refuses a double booking (409)"; 07-dataset no double booking; validator: 0 overlaps <span class="pill g">pass</span></div></td></tr>
+    <tr><td><div class="box">UC-06 Admin overrides a recommendation</div></td><td><div class="box warn">AC-4 Overrides with no accountability</div></td><td><div class="box">Reason required; original recommendation kept as "overridden"; audit row with what was bypassed</div></td><td><div class="box hi">04-admin "override ... logs the reason"; 06-api "every write is audited" <span class="pill g">pass</span></div></td></tr>
+    <tr><td><div class="box">UC-01 Patient chooses an urgency level</div></td><td><div class="box warn">AC-5 Inflates urgency to jump the queue</div></td><td><div class="box">Urgency is an administrative label the admin can change; change is audited; score shown to staff</div></td><td><div class="box hi">08-admin-controls "the queue dropdown changes urgency, re-scores the request and is audited"; "urgency is refused ... for non-admins (403)" <span class="pill g">pass</span></div></td></tr>
+    <tr><td><div class="box">All roles sign in</div></td><td><div class="box warn">AC-6 Reuses a forged, stolen or old token; deactivated user signs in</div></td><td><div class="box">Signed HS256 JWT with expiry; bcrypt hashes; <code>is_active</code> checked at login and on each call</div></td><td><div class="box hi">06-api "tampered token (401)", "deactivated users cannot sign in (403)"; 08-admin-controls "a correctly signed but expired token is refused (401)" <span class="pill g">pass</span></div></td></tr>
+  </table>
+  <div class="legend"><span><i class="sw" style="border-color:var(--green);background:#f4fbf6"></i>exercised by an executed test</span></div>
+</section>
+
+<!-- ================================================================ B8 data pipeline -->
+<section class="diagram" id="b8_pipeline">
+  <h2>Data collection pipeline: from published sources to the analysis</h2>
+  <div class="flow">
+    <div class="col">
+      <div class="layer gray"><div class="ltitle">Published sources</div>
+        <div class="col">
+          <div class="box"><b>CDC NAMCS 2018</b>visit mix: 51.2% primary care, 25.1% medical, 23.7% surgical</div>
+          <div class="box"><b>Neprash et al. (2021)</b>mean primary care exam 18.0 min (21 million visits)</div>
+          <div class="box"><b>AMN Healthcare 2025</b>new-patient wait 31 days</div>
+          <div class="box"><b>Dantas et al. (2018)</b>no-show ~23%; lead time matters</div>
+          <div class="box dash"><b>Kaggle No-Show (110,527 rows)</b>reviewed, not usable: no doctors, hours, lengths or urgency</div>
+        </div></div>
+    </div>
+    <div class="arr">&#8594;</div>
+    <div class="col">
+      <div class="layer engine"><div class="ltitle">Generate <span>seed 20261116</span></div>
+        <div class="col">
+          <div class="box"><b>generate_clinic.py</b>parameters in PARAMS; labelled assumptions for urgency, booking curve, cancellations</div>
+          <div class="box"><b>DS-A Khushi Clinic</b>16 doctors, 150 patients, 662 past and 883 booked visits, 65 queued requests (5 edge cases)</div>
+          <div class="box"><b>Workload generator</b>same parameters, 30 seeds x 100 and x 400 requests</div>
+        </div></div>
+    </div>
+    <div class="arr">&#8594;</div>
+    <div class="col">
+      <div class="layer"><div class="ltitle">Collect <span>November 16, 2026</span></div>
+        <div class="col">
+          <div class="box"><b>DS-B Known-answer</b>16 scenarios x 3 runs = 48 runs</div>
+          <div class="box"><b>DS-C Baseline comparison</b>FCFS, priority-only, proposed; 2 loads x 30 seeds; 15,000 request outcomes per configuration; every workload run twice</div>
+          <div class="box"><b>DS-D Scaling</b>25 to 400 requests x 10 seeds = 50 runs</div>
+          <div class="box"><b>DS-E API timing</b>10 endpoints on a private copy of DS-A</div>
+          <div class="box"><b>DS-F End-to-end tests</b>46 browser and API tests</div>
+          <div class="box"><b>DS-G Screenshots</b>18 screens of the running app</div>
+        </div></div>
+    </div>
+    <div class="arr">&#8594;</div>
+    <div class="col">
+      <div class="layer test"><div class="ltitle">Check and analyse</div>
+        <div class="col">
+          <div class="box"><b>Independent validator</b>re-checks every placement against 7 hard rules</div>
+          <div class="box"><b>Storage</b>CSV + summary.json + SHA-256 checksums</div>
+          <div class="box"><b>Analysis</b>check sheet, stratification, Pareto, histogram, control chart, regression, Wilson and bootstrap intervals</div>
+        </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ B10 front-end structure -->
+<section class="diagram" id="b10_frontend">
+  <h2>Front-end structure: routes, guards, shared components and the API they call</h2>
+  <div class="row">
+    <div class="layer gray" style="flex:0.9"><div class="ltitle">Public routes</div>
+      <div class="col">
+        <div class="box"><b>/login</b>email and password, demo account shortcuts, error message on bad credentials</div>
+        <div class="box"><b>/register</b>patients only; signs the new patient straight in</div>
+        <div class="box"><b>GuestOnly guard</b>a signed-in user is sent to their home page</div>
+      </div></div>
+    <div class="layer" style="flex:3"><div class="ltitle">Protected routes inside <code class="mono">AppShell</code> (sidebar "Main" navigation, header, theme toggle, sign out) <span>RequireRole per branch</span></div>
+      <div class="row">
+        <div class="box"><b>/patient</b>Dashboard (open, upcoming, total; next visit)<br>Book appointment (specialty, length, date, window, flexible days, urgency, reason)<br>My appointments (status timeline, cancel)<br>Recommendations (proposed slot and score)<br><span class="mono">GET/POST /patient/*</span></div>
+        <div class="box"><b>/doctor</b>Dashboard (today, next 7 days, decisions)<br>Appointments (complete, cancel)<br>Recommendations (accept, reject with note)<br>Schedule (week view)<br>Availability (weekly or one-day blocks, pause, delete)<br><span class="mono">/doctor/*</span></div>
+        <div class="box"><b>/admin</b>Analytics (KPIs and 4 charts)<br>Appointment queue (live preview, Why, override, reject, urgency, Run scheduler)<br>Recommendations (confirm, reject, override)<br>Appointments · Users · Audit logs<br>Insights (evaluation charts) · Capacity (blocked requests by specialty)<br>Scheduler settings (weights with a reason, preview, history)<br><span class="mono">/admin/*</span></div>
+      </div></div>
+    <div class="layer engine" style="flex:1.1"><div class="ltitle">Shared building blocks</div>
+      <div class="col">
+        <div class="box"><b>Recommendation card</b>status, urgency, queue position, doctor, slot, 3-track score bar, reason, actions</div>
+        <div class="box"><b>OverrideModal</b>best feasible slots, any doctor and time, required reason</div>
+        <div class="box"><b>ui.jsx</b>buttons, labelled fields, badges, dialogs that close with Escape, empty states</div>
+      </div></div>
+  </div>
+</section>
+
+<section class="diagram" id="f1_connection_chart">
+  <h2>Connection chart: problem statements, data collection, data analysis, findings, conclusions, and recommendations</h2>
+  <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" font-family="Helvetica Neue, Arial, sans-serif">
+<defs><marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6778"/></marker></defs>
+<rect width="1600" height="760" fill="#ffffff"/>
+<path d="M235.0,355.0 C262.0,355.0 262.0,201.5 287.0,201.5" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M235.0,363.4 C262.0,363.4 262.0,269.5 287.0,269.5" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M235.0,371.8 C262.0,371.8 262.0,342.0 287.0,342.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M235.0,380.2 C262.0,380.2 262.0,410.0 287.0,410.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M235.0,388.6 C262.0,388.6 262.0,541.5 287.0,541.5" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M235.0,397.0 C262.0,397.0 262.0,614.0 287.0,614.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M235.0,430.5 C262.0,430.5 262.0,210.5 287.0,210.5" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M235.0,439.5 C262.0,439.5 262.0,278.5 287.0,278.5" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M235.0,448.5 C262.0,448.5 262.0,478.0 287.0,478.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M235.0,457.5 C262.0,457.5 262.0,550.5 287.0,550.5" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M504.0,206.0 C531.0,206.0 531.0,104.0 556.0,104.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M504.0,260.5 C531.0,260.5 531.0,172.0 556.0,172.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M504.0,269.5 C531.0,269.5 531.0,240.0 556.0,240.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M504.0,278.5 C531.0,278.5 531.0,308.0 556.0,308.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M504.0,287.5 C531.0,287.5 531.0,512.0 556.0,512.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M504.0,337.5 C531.0,337.5 531.0,376.0 556.0,376.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M504.0,346.5 C531.0,346.5 531.0,435.0 556.0,435.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M504.0,410.0 C531.0,410.0 531.0,444.0 556.0,444.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M504.0,478.0 C531.0,478.0 531.0,580.0 556.0,580.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M504.0,541.5 C531.0,541.5 531.0,453.0 556.0,453.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M504.0,550.5 C531.0,550.5 531.0,716.0 556.0,716.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M504.0,614.0 C531.0,614.0 531.0,648.0 556.0,648.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M773.0,104.0 C800.0,104.0 800.0,265.0 825.0,265.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M773.0,167.5 C800.0,167.5 800.0,138.0 825.0,138.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M773.0,176.5 C800.0,176.5 800.0,274.0 825.0,274.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M773.0,240.0 C800.0,240.0 800.0,206.0 825.0,206.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M773.0,303.5 C800.0,303.5 800.0,283.0 825.0,283.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M773.0,312.5 C800.0,312.5 800.0,342.0 825.0,342.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M773.0,376.0 C800.0,376.0 800.0,405.5 825.0,405.5" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M773.0,444.0 C800.0,444.0 800.0,414.5 825.0,414.5" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M773.0,512.0 C800.0,512.0 800.0,546.0 825.0,546.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M773.0,580.0 C800.0,580.0 800.0,614.0 825.0,614.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M773.0,648.0 C800.0,648.0 800.0,682.0 825.0,682.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M773.0,716.0 C800.0,716.0 800.0,478.0 825.0,478.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M1042.0,138.0 C1069.0,138.0 1069.0,328.5 1094.0,328.5" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M1042.0,410.0 C1069.0,410.0 1069.0,337.5 1094.0,337.5" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M1042.0,609.5 C1069.0,609.5 1069.0,346.5 1094.0,346.5" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M1042.0,618.5 C1069.0,618.5 1069.0,423.5 1094.0,423.5" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M1042.0,677.5 C1069.0,677.5 1069.0,355.5 1094.0,355.5" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M1042.0,686.5 C1069.0,686.5 1069.0,487.0 1094.0,487.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M1042.0,206.0 C1069.0,206.0 1069.0,396.5 1094.0,396.5" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M1042.0,274.0 C1069.0,274.0 1069.0,405.5 1094.0,405.5" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M1042.0,546.0 C1069.0,546.0 1069.0,414.5 1094.0,414.5" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M1042.0,342.0 C1069.0,342.0 1069.0,469.0 1094.0,469.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M1042.0,478.0 C1069.0,478.0 1069.0,478.0 1094.0,478.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M1311.0,342.0 C1338.0,342.0 1338.0,439.5 1363.0,439.5" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M1311.0,410.0 C1338.0,410.0 1338.0,308.0 1363.0,308.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M1311.0,469.0 C1338.0,469.0 1338.0,376.0 1363.0,376.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M1311.0,478.0 C1338.0,478.0 1338.0,448.5 1363.0,448.5" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<path d="M1311.0,487.0 C1338.0,487.0 1338.0,512.0 1363.0,512.0" fill="none" stroke="#7b8696" stroke-width="1.6" marker-end="url(#ca)"/>
+<text x="127.5" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#1f4e8c">Problem statements</text>
+<rect x="20.0" y="348.0" width="215" height="56" rx="9" fill="#e8eef8" stroke="#1f4e8c" stroke-width="1.6"/>
+<text x="32.0" y="370.0" font-size="16" font-weight="700" fill="#1f4e8c">PS1</text>
+<text x="32.0" y="391.0" font-size="15" fill="#1b2330">Valid slots only</text>
+<rect x="20.0" y="416.0" width="215" height="56" rx="9" fill="#e8eef8" stroke="#1f4e8c" stroke-width="1.6"/>
+<text x="32.0" y="438.0" font-size="16" font-weight="700" fill="#1f4e8c">PS2</text>
+<text x="32.0" y="459.0" font-size="15" fill="#1b2330">Rank and explain</text>
+<text x="396.5" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#1b6f7a">Data collection</text>
+<rect x="289.0" y="178.0" width="215" height="56" rx="9" fill="#e3f3f4" stroke="#1b6f7a" stroke-width="1.6"/>
+<text x="301.0" y="200.0" font-size="16" font-weight="700" fill="#1b6f7a">DC1</text>
+<text x="301.0" y="221.0" font-size="15" fill="#1b2330">16 scenarios</text>
+<rect x="289.0" y="246.0" width="215" height="56" rx="9" fill="#e3f3f4" stroke="#1b6f7a" stroke-width="1.6"/>
+<text x="301.0" y="268.0" font-size="16" font-weight="700" fill="#1b6f7a">DC2</text>
+<text x="301.0" y="289.0" font-size="15" fill="#1b2330">3 configurations</text>
+<rect x="289.0" y="314.0" width="215" height="56" rx="9" fill="#e3f3f4" stroke="#1b6f7a" stroke-width="1.6"/>
+<text x="301.0" y="336.0" font-size="16" font-weight="700" fill="#1b6f7a">DC3</text>
+<text x="301.0" y="357.0" font-size="15" fill="#1b2330">Runtime and API</text>
+<rect x="289.0" y="382.0" width="215" height="56" rx="9" fill="#e3f3f4" stroke="#1b6f7a" stroke-width="1.6"/>
+<text x="301.0" y="404.0" font-size="16" font-weight="700" fill="#1b6f7a">DC4</text>
+<text x="301.0" y="425.0" font-size="15" fill="#1b2330">56 E2E tests</text>
+<rect x="289.0" y="450.0" width="215" height="56" rx="9" fill="#e3f3f4" stroke="#1b6f7a" stroke-width="1.6"/>
+<text x="301.0" y="472.0" font-size="16" font-weight="700" fill="#1b6f7a">DC5</text>
+<text x="301.0" y="493.0" font-size="15" fill="#1b2330">66 weight settings</text>
+<rect x="289.0" y="518.0" width="215" height="56" rx="9" fill="#e3f3f4" stroke="#1b6f7a" stroke-width="1.6"/>
+<text x="301.0" y="540.0" font-size="16" font-weight="700" fill="#1b6f7a">DC6</text>
+<text x="301.0" y="561.0" font-size="15" fill="#1b2330">Synthetic clinic</text>
+<rect x="289.0" y="586.0" width="215" height="56" rx="9" fill="#e3f3f4" stroke="#1b6f7a" stroke-width="1.6"/>
+<text x="301.0" y="608.0" font-size="16" font-weight="700" fill="#1b6f7a">DC7</text>
+<text x="301.0" y="629.0" font-size="15" fill="#1b2330">Load test, 50 users</text>
+<text x="665.5" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#4a5568">Data analysis</text>
+<rect x="558.0" y="76.0" width="215" height="56" rx="9" fill="#f1f3f6" stroke="#4a5568" stroke-width="1.6"/>
+<text x="570.0" y="98.0" font-size="16" font-weight="700" fill="#4a5568">DA1</text>
+<text x="570.0" y="119.0" font-size="15" fill="#1b2330">Known answers</text>
+<rect x="558.0" y="144.0" width="215" height="56" rx="9" fill="#f1f3f6" stroke="#4a5568" stroke-width="1.6"/>
+<text x="570.0" y="166.0" font-size="16" font-weight="700" fill="#4a5568">DA2</text>
+<text x="570.0" y="187.0" font-size="15" fill="#1b2330">Validity</text>
+<rect x="558.0" y="212.0" width="215" height="56" rx="9" fill="#f1f3f6" stroke="#4a5568" stroke-width="1.6"/>
+<text x="570.0" y="234.0" font-size="16" font-weight="700" fill="#4a5568">DA3</text>
+<text x="570.0" y="255.0" font-size="15" fill="#1b2330">Priority</text>
+<rect x="558.0" y="280.0" width="215" height="56" rx="9" fill="#f1f3f6" stroke="#4a5568" stroke-width="1.6"/>
+<text x="570.0" y="302.0" font-size="16" font-weight="700" fill="#4a5568">DA4</text>
+<text x="570.0" y="323.0" font-size="15" fill="#1b2330">Unplaced requests</text>
+<rect x="558.0" y="348.0" width="215" height="56" rx="9" fill="#f1f3f6" stroke="#4a5568" stroke-width="1.6"/>
+<text x="570.0" y="370.0" font-size="16" font-weight="700" fill="#4a5568">DA5</text>
+<text x="570.0" y="391.0" font-size="15" fill="#1b2330">Engine runtime</text>
+<rect x="558.0" y="416.0" width="215" height="56" rx="9" fill="#f1f3f6" stroke="#4a5568" stroke-width="1.6"/>
+<text x="570.0" y="438.0" font-size="16" font-weight="700" fill="#4a5568">DA6</text>
+<text x="570.0" y="459.0" font-size="15" fill="#1b2330">End to end and API</text>
+<rect x="558.0" y="484.0" width="215" height="56" rx="9" fill="#f1f3f6" stroke="#4a5568" stroke-width="1.6"/>
+<text x="570.0" y="506.0" font-size="16" font-weight="700" fill="#4a5568">DA7</text>
+<text x="570.0" y="527.0" font-size="15" fill="#1b2330">Waiting time</text>
+<rect x="558.0" y="552.0" width="215" height="56" rx="9" fill="#f1f3f6" stroke="#4a5568" stroke-width="1.6"/>
+<text x="570.0" y="574.0" font-size="16" font-weight="700" fill="#4a5568">DA8</text>
+<text x="570.0" y="595.0" font-size="15" fill="#1b2330">Weight sensitivity</text>
+<rect x="558.0" y="620.0" width="215" height="56" rx="9" fill="#f1f3f6" stroke="#4a5568" stroke-width="1.6"/>
+<text x="570.0" y="642.0" font-size="16" font-weight="700" fill="#4a5568">DA9</text>
+<text x="570.0" y="663.0" font-size="15" fill="#1b2330">Load and concurrency</text>
+<rect x="558.0" y="688.0" width="215" height="56" rx="9" fill="#f1f3f6" stroke="#4a5568" stroke-width="1.6"/>
+<text x="570.0" y="710.0" font-size="16" font-weight="700" fill="#4a5568">DA10</text>
+<text x="570.0" y="731.0" font-size="15" fill="#1b2330">Data limits</text>
+<text x="934.5" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#2c6e3f">Findings</text>
+<rect x="827.0" y="110.0" width="215" height="56" rx="9" fill="#e6f3ea" stroke="#2c6e3f" stroke-width="1.6"/>
+<text x="839.0" y="132.0" font-size="16" font-weight="700" fill="#2c6e3f">F1</text>
+<text x="839.0" y="153.0" font-size="15" fill="#1b2330">0 invalid placements</text>
+<rect x="827.0" y="178.0" width="215" height="56" rx="9" fill="#e6f3ea" stroke="#2c6e3f" stroke-width="1.6"/>
+<text x="839.0" y="200.0" font-size="16" font-weight="700" fill="#2c6e3f">F2</text>
+<text x="839.0" y="221.0" font-size="15" fill="#1b2330">+12.6 critical points</text>
+<rect x="827.0" y="246.0" width="215" height="56" rx="9" fill="#e6f3ea" stroke="#2c6e3f" stroke-width="1.6"/>
+<text x="839.0" y="268.0" font-size="16" font-weight="700" fill="#2c6e3f">F3</text>
+<text x="839.0" y="289.0" font-size="15" fill="#1b2330">Every decision explained</text>
+<rect x="827.0" y="314.0" width="215" height="56" rx="9" fill="#e6f3ea" stroke="#2c6e3f" stroke-width="1.6"/>
+<text x="839.0" y="336.0" font-size="16" font-weight="700" fill="#2c6e3f">F4</text>
+<text x="839.0" y="357.0" font-size="15" fill="#1b2330">Staffing limits</text>
+<rect x="827.0" y="382.0" width="215" height="56" rx="9" fill="#e6f3ea" stroke="#2c6e3f" stroke-width="1.6"/>
+<text x="839.0" y="404.0" font-size="16" font-weight="700" fill="#2c6e3f">F5</text>
+<text x="839.0" y="425.0" font-size="15" fill="#1b2330">56 of 56 tests, 91 ms</text>
+<rect x="827.0" y="450.0" width="215" height="56" rx="9" fill="#e6f3ea" stroke="#2c6e3f" stroke-width="1.6"/>
+<text x="839.0" y="472.0" font-size="16" font-weight="700" fill="#2c6e3f">F6</text>
+<text x="839.0" y="493.0" font-size="15" fill="#1b2330">No usable public data</text>
+<rect x="827.0" y="518.0" width="215" height="56" rx="9" fill="#e6f3ea" stroke="#2c6e3f" stroke-width="1.6"/>
+<text x="839.0" y="540.0" font-size="16" font-weight="700" fill="#2c6e3f">F7</text>
+<text x="839.0" y="561.0" font-size="15" fill="#1b2330">Gain to new requests</text>
+<rect x="827.0" y="586.0" width="215" height="56" rx="9" fill="#e6f3ea" stroke="#2c6e3f" stroke-width="1.6"/>
+<text x="839.0" y="608.0" font-size="16" font-weight="700" fill="#2c6e3f">F8</text>
+<text x="839.0" y="629.0" font-size="15" fill="#1b2330">Holds across weights</text>
+<rect x="827.0" y="654.0" width="215" height="56" rx="9" fill="#e6f3ea" stroke="#2c6e3f" stroke-width="1.6"/>
+<text x="839.0" y="676.0" font-size="16" font-weight="700" fill="#2c6e3f">F9</text>
+<text x="839.0" y="697.0" font-size="15" fill="#1b2330">Safe under concurrency</text>
+<text x="1203.5" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#8a5a00">Conclusions</text>
+<rect x="1096.0" y="314.0" width="215" height="56" rx="9" fill="#fdf2dc" stroke="#8a5a00" stroke-width="1.6"/>
+<text x="1108.0" y="336.0" font-size="16" font-weight="700" fill="#8a5a00">C1</text>
+<text x="1108.0" y="357.0" font-size="15" fill="#1b2330">Valid by design</text>
+<rect x="1096.0" y="382.0" width="215" height="56" rx="9" fill="#fdf2dc" stroke="#8a5a00" stroke-width="1.6"/>
+<text x="1108.0" y="404.0" font-size="16" font-weight="700" fill="#8a5a00">C2</text>
+<text x="1108.0" y="425.0" font-size="15" fill="#1b2330">Shift is a policy</text>
+<rect x="1096.0" y="450.0" width="215" height="56" rx="9" fill="#fdf2dc" stroke="#8a5a00" stroke-width="1.6"/>
+<text x="1108.0" y="472.0" font-size="16" font-weight="700" fill="#8a5a00">C3</text>
+<text x="1108.0" y="493.0" font-size="15" fill="#1b2330">Capacity and evidence</text>
+<text x="1472.5" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#8c2f39">Recommendations</text>
+<rect x="1365.0" y="280.0" width="215" height="56" rx="9" fill="#fbe8ea" stroke="#8c2f39" stroke-width="1.6"/>
+<text x="1377.0" y="302.0" font-size="16" font-weight="700" fill="#8c2f39">R1</text>
+<text x="1377.0" y="323.0" font-size="15" fill="#1b2330">Audited weights</text>
+<rect x="1365.0" y="348.0" width="215" height="56" rx="9" fill="#fbe8ea" stroke="#8c2f39" stroke-width="1.6"/>
+<text x="1377.0" y="370.0" font-size="16" font-weight="700" fill="#8c2f39">R2</text>
+<text x="1377.0" y="391.0" font-size="15" fill="#1b2330">Read capacity first</text>
+<rect x="1365.0" y="416.0" width="215" height="56" rx="9" fill="#fbe8ea" stroke="#8c2f39" stroke-width="1.6"/>
+<text x="1377.0" y="438.0" font-size="16" font-weight="700" fill="#8c2f39">R3</text>
+<text x="1377.0" y="459.0" font-size="15" fill="#1b2330">Test with people</text>
+<rect x="1365.0" y="484.0" width="215" height="56" rx="9" fill="#fbe8ea" stroke="#8c2f39" stroke-width="1.6"/>
+<text x="1377.0" y="506.0" font-size="16" font-weight="700" fill="#8c2f39">R4</text>
+<text x="1377.0" y="527.0" font-size="15" fill="#1b2330">Lighten heavy screens</text>
+</svg>
+</section>
+
+<section class="diagram" id="f1_connections">
+  <h2>Connection diagram: how the browser, the API, the engine, the database, and the test tools connect</h2>
+  <svg width="1540" height="945" viewBox="0 45 1540 945" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#1b2330">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f4668"/></marker>
+    </defs>
+    <style>
+      .grp{stroke-width:2;rx:14}
+      .box{fill:#fff;stroke:#8796ac;stroke-width:1.5;rx:10}
+      .t{font-weight:700;font-size:15px}
+      .g{font-weight:700;font-size:16px;fill:#2f4668}
+      .s{font-size:13px;fill:#4a5568}
+      .m{font-family:Menlo,Consolas,monospace;font-size:12px;fill:#334}
+      .ln{stroke:#2f4668;stroke-width:2;fill:none;marker-end:url(#ah)}
+      .lb{font-size:12.5px;fill:#2f4668;font-weight:600}
+    </style>
+    <!-- A: browser -->
+    <rect class="grp" x="20" y="60" width="300" height="500" fill="#eaf1fc" stroke="#1f63c6"/>
+    <text class="g" x="40" y="88">Browser (Chrome or Chromium)</text>
+    <rect class="box" x="40" y="105" width="260" height="105"/>
+    <text class="t" x="55" y="132">Users by role</text>
+    <text class="s" x="55" y="156">Patient, doctor, administrator</text>
+    <text class="s" x="55" y="178">sign in, book, review, decide</text>
+    <rect class="box" x="40" y="250" width="260" height="290"/>
+    <text class="t" x="55" y="277">React 18 single-page app</text>
+    <text class="s" x="55" y="302">React Router role guards</text>
+    <text class="s" x="55" y="324">Auth, Theme, Toast contexts</text>
+    <text class="s" x="55" y="346">Recharts analytics</text>
+    <text class="m" x="55" y="378">api/client.js</text>
+    <text class="s" x="55" y="400">adds the header</text>
+    <text class="m" x="55" y="422">Authorization: Bearer</text>
+    <text class="m" x="55" y="440">&lt;JWT&gt;</text>
+    <text class="s" x="55" y="472">token kept in localStorage</text>
+    <text class="m" x="55" y="494">(khushi_token)</text>
+    <line class="ln" x1="170" y1="210" x2="170" y2="248"/>
+    <text class="lb" x="180" y="235">clicks and forms</text>
+    <!-- B: vite -->
+    <rect class="grp" x="380" y="190" width="250" height="230" fill="#f3f4f6" stroke="#9aa5b5"/>
+    <text class="g" x="400" y="218">Vite dev server</text>
+    <rect class="box" x="400" y="235" width="210" height="165"/>
+    <text class="t" x="415" y="262">localhost:5173</text>
+    <text class="s" x="415" y="288">serves the app bundle</text>
+    <text class="s" x="415" y="312">proxies every</text>
+    <text class="m" x="415" y="334">/api/*</text>
+    <text class="s" x="415" y="356">request to</text>
+    <text class="m" x="415" y="378">127.0.0.1:8000</text>
+    <line class="ln" x1="300" y1="300" x2="398" y2="300"/>
+    <text class="lb" x="306" y="275">fetch /api/*</text>
+    <text class="lb" x="306" y="290">JSON + JWT</text>
+    <line class="ln" x1="398" y1="360" x2="302" y2="360"/>
+    <text class="lb" x="306" y="382">HTML, JS,</text>
+    <text class="lb" x="306" y="398">JSON replies</text>
+    <!-- C: fastapi -->
+    <rect class="grp" x="690" y="60" width="470" height="650" fill="#fdf5e3" stroke="#b7791f"/>
+    <text class="g" x="710" y="88">FastAPI app on Uvicorn, 127.0.0.1:8000</text>
+    <rect class="box" x="710" y="105" width="430" height="58"/>
+    <text class="t" x="725" y="130">CORS middleware</text>
+    <text class="s" x="725" y="151">accepts only the localhost:5173 origins</text>
+    <rect class="box" x="710" y="185" width="430" height="80"/>
+    <text class="t" x="725" y="210">Routers</text>
+    <text class="m" x="725" y="232">/api/auth  /api (lookup)  /api/patient</text>
+    <text class="m" x="725" y="252">/api/doctor  /api/admin  /api/health</text>
+    <rect class="box" x="710" y="287" width="430" height="90"/>
+    <text class="t" x="725" y="312">deps.py and schemas.py</text>
+    <text class="s" x="725" y="335">bad or expired token 401, wrong role 403,</text>
+    <text class="s" x="725" y="356">another user's record 404, invalid input 422</text>
+    <rect class="box" x="710" y="399" width="430" height="90"/>
+    <text class="t" x="725" y="424">services.py</text>
+    <text class="s" x="725" y="447">run, confirm, reject, override, cancel;</text>
+    <text class="s" x="725" y="468">rechecks the slot before writing (clash 409)</text>
+    <rect class="box" x="710" y="525" width="205" height="160"/>
+    <text class="t" x="725" y="550">scheduler.py</text>
+    <text class="s" x="725" y="574">pure engine: plain data</text>
+    <text class="s" x="725" y="596">in, decisions out; no</text>
+    <text class="s" x="725" y="618">database or web imports</text>
+    <rect class="box" x="935" y="525" width="205" height="160"/>
+    <text class="t" x="950" y="550">security.py, audit.py</text>
+    <text class="s" x="950" y="574">bcrypt password hashes;</text>
+    <text class="s" x="950" y="596">HS256 JWT, 8-hour expiry;</text>
+    <text class="s" x="950" y="618">audit record for</text>
+    <text class="s" x="950" y="640">every write</text>
+    <line class="ln" x1="925" y1="163" x2="925" y2="183"/>
+    <line class="ln" x1="925" y1="265" x2="925" y2="285"/>
+    <line class="ln" x1="925" y1="377" x2="925" y2="397"/>
+    <line class="ln" x1="812" y1="489" x2="812" y2="523"/>
+    <line class="ln" x1="1037" y1="489" x2="1037" y2="523"/>
+    <line class="ln" x1="630" y1="225" x2="708" y2="225"/>
+    <text class="lb" x="636" y="215">HTTP proxy</text>
+    <!-- D: persistence -->
+    <rect class="grp" x="1220" y="300" width="300" height="330" fill="#f1ecfb" stroke="#6b46c1"/>
+    <text class="g" x="1240" y="328">Persistence</text>
+    <rect class="box" x="1240" y="345" width="260" height="100"/>
+    <text class="t" x="1255" y="372">SQLAlchemy 2 (database.py)</text>
+    <text class="s" x="1255" y="396">one session per request;</text>
+    <text class="s" x="1255" y="418">address from DATABASE_URL</text>
+    <rect class="box" x="1240" y="490" width="260" height="120"/>
+    <text class="t" x="1255" y="517">SQLite file</text>
+    <text class="m" x="1255" y="540">khushi_healthcare.db</text>
+    <text class="s" x="1255" y="564">9 tables, foreign keys on;</text>
+    <text class="s" x="1255" y="586">PostgreSQL can replace it</text>
+    <line class="ln" x1="1140" y1="444" x2="1238" y2="400"/>
+    <text class="lb" x="1150" y="465">ORM reads</text>
+    <text class="lb" x="1150" y="481">and writes</text>
+    <line class="ln" x1="1370" y1="445" x2="1370" y2="488"/>
+    <text class="lb" x="1380" y="472">SQL on a local file</text>
+    <!-- E: tests and evaluation -->
+    <rect class="grp" x="20" y="745" width="1500" height="235" fill="#e7f5ec" stroke="#2f855a"/>
+    <text class="g" x="40" y="773">Test and evaluation connections (each uses its own database or none)</text>
+    <rect class="box" x="40" y="790" width="470" height="170"/>
+    <text class="t" x="55" y="817">End-to-end tests (Playwright + Chromium)</text>
+    <text class="s" x="55" y="842">browser to web app on localhost:5180</text>
+    <text class="s" x="55" y="864">web app calls API on 127.0.0.1:8100 directly</text>
+    <text class="s" x="55" y="886">(VITE_API_URL), with its own CORS list and secret</text>
+    <text class="s" x="55" y="908">database e2e/.tmp/e2e.db, rebuilt on every run</text>
+    <rect class="box" x="535" y="790" width="470" height="170"/>
+    <text class="t" x="550" y="817">API timing (measure_api.py)</text>
+    <text class="s" x="550" y="842">starts Uvicorn on 127.0.0.1:8200</text>
+    <text class="s" x="550" y="864">on a throwaway copy of the clinic database;</text>
+    <text class="s" x="550" y="886">HTTP client on the same machine,</text>
+    <text class="s" x="550" y="908">5 warm-up and 50 timed calls per endpoint</text>
+    <rect class="box" x="1030" y="790" width="470" height="170"/>
+    <text class="t" x="1045" y="817">Engine evaluation scripts</text>
+    <text class="m" x="1045" y="842">compare_baselines.py  run_scenarios.py</text>
+    <text class="m" x="1045" y="862">weight_sensitivity.py</text>
+    <text class="s" x="1045" y="886">import scheduler.py directly:</text>
+    <text class="s" x="1045" y="908">no HTTP and no database</text>
+    <line class="ln" x1="1150" y1="788" x2="870" y2="687" stroke-dasharray="6 4"/>
+    <text class="lb" x="1010" y="730">direct Python import</text>
+  </svg>
+</section>
+
+</body>
+</html>

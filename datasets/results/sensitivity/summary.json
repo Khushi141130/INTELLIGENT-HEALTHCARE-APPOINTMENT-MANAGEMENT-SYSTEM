@@ -1,0 +1,211 @@
+{
+ "seeds": 30,
+ "requests_per_batch": 400,
+ "weight_sets": 66,
+ "runs": 1980,
+ "invalid_total": 0,
+ "fcfs": {
+  "placed_pct": 80.7,
+  "critical_placed_pct": 80.1
+ },
+ "default": {
+  "w_urgency": 0.5,
+  "w_waiting": 0.3,
+  "w_fit": 0.2,
+  "runs": 30,
+  "placed_pct": 80.1,
+  "invalid": 0,
+  "same_as_default_pct": 100.0,
+  "routine_placed_pct": 71.6,
+  "soon_placed_pct": 80.4,
+  "urgent_placed_pct": 89.6,
+  "critical_placed_pct": 93.0,
+  "routine_7d_placed_pct": 89.2,
+  "critical_new_placed_pct": 89.3,
+  "critical_median_hours_to_slot": 170.2
+ },
+ "named": {
+  "Default (0.50 / 0.30 / 0.20)": {
+   "w_urgency": 0.5,
+   "w_waiting": 0.3,
+   "w_fit": 0.2,
+   "runs": 30,
+   "placed_pct": 80.1,
+   "invalid": 0,
+   "same_as_default_pct": 100.0,
+   "routine_placed_pct": 71.6,
+   "soon_placed_pct": 80.4,
+   "urgent_placed_pct": 89.6,
+   "critical_placed_pct": 93.0,
+   "routine_7d_placed_pct": 89.2,
+   "critical_new_placed_pct": 89.3,
+   "critical_median_hours_to_slot": 170.2,
+   "critical_diff_vs_default": 0.0,
+   "critical_diff_ci": [
+    0.0,
+    0.0
+   ],
+   "routine_diff_vs_default": 0.0,
+   "routine_diff_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "Urgency-heavy (0.70 / 0.20 / 0.10)": {
+   "w_urgency": 0.7,
+   "w_waiting": 0.2,
+   "w_fit": 0.1,
+   "runs": 30,
+   "placed_pct": 80.5,
+   "invalid": 0,
+   "same_as_default_pct": 72.5,
+   "routine_placed_pct": 69.0,
+   "soon_placed_pct": 81.8,
+   "urgent_placed_pct": 91.9,
+   "critical_placed_pct": 94.0,
+   "routine_7d_placed_pct": 75.7,
+   "critical_new_placed_pct": 92.1,
+   "critical_median_hours_to_slot": 170.0,
+   "critical_diff_vs_default": 1.0,
+   "critical_diff_ci": [
+    0.2,
+    1.9
+   ],
+   "routine_diff_vs_default": -2.6,
+   "routine_diff_ci": [
+    -3.1,
+    -2.0
+   ]
+  },
+  "Waiting-heavy (0.30 / 0.50 / 0.20)": {
+   "w_urgency": 0.3,
+   "w_waiting": 0.5,
+   "w_fit": 0.2,
+   "runs": 30,
+   "placed_pct": 80.0,
+   "invalid": 0,
+   "same_as_default_pct": 61.9,
+   "routine_placed_pct": 75.5,
+   "soon_placed_pct": 79.9,
+   "urgent_placed_pct": 85.2,
+   "critical_placed_pct": 88.7,
+   "routine_7d_placed_pct": 94.2,
+   "critical_new_placed_pct": 81.5,
+   "critical_median_hours_to_slot": 171.2,
+   "critical_diff_vs_default": -4.1,
+   "critical_diff_ci": [
+    -6.0,
+    -2.4
+   ],
+   "routine_diff_vs_default": 4.0,
+   "routine_diff_ci": [
+    3.4,
+    4.8
+   ]
+  },
+  "Fit-heavy (0.30 / 0.20 / 0.50)": {
+   "w_urgency": 0.3,
+   "w_waiting": 0.2,
+   "w_fit": 0.5,
+   "runs": 30,
+   "placed_pct": 79.0,
+   "invalid": 0,
+   "same_as_default_pct": 76.5,
+   "routine_placed_pct": 72.3,
+   "soon_placed_pct": 78.9,
+   "urgent_placed_pct": 86.5,
+   "critical_placed_pct": 90.9,
+   "routine_7d_placed_pct": 83.4,
+   "critical_new_placed_pct": 86.5,
+   "critical_median_hours_to_slot": 170.2,
+   "critical_diff_vs_default": -1.9,
+   "critical_diff_ci": [
+    -3.0,
+    -1.0
+   ],
+   "routine_diff_vs_default": 0.7,
+   "routine_diff_ci": [
+    0.0,
+    1.3
+   ]
+  },
+  "Urgency only (1.00 / 0 / 0)": {
+   "w_urgency": 1.0,
+   "w_waiting": 0.0,
+   "w_fit": 0.0,
+   "runs": 30,
+   "placed_pct": 81.0,
+   "invalid": 0,
+   "same_as_default_pct": 64.9,
+   "routine_placed_pct": 68.7,
+   "soon_placed_pct": 82.8,
+   "urgent_placed_pct": 92.6,
+   "critical_placed_pct": 94.5,
+   "routine_7d_placed_pct": 71.4,
+   "critical_new_placed_pct": 92.7,
+   "critical_median_hours_to_slot": 170.0,
+   "critical_diff_vs_default": 1.5,
+   "critical_diff_ci": [
+    0.6,
+    2.5
+   ],
+   "routine_diff_vs_default": -2.9,
+   "routine_diff_ci": [
+    -3.5,
+    -2.3
+   ]
+  },
+  "Waiting only (0 / 1.00 / 0)": {
+   "w_urgency": 0.0,
+   "w_waiting": 1.0,
+   "w_fit": 0.0,
+   "runs": 30,
+   "placed_pct": 80.7,
+   "invalid": 0,
+   "same_as_default_pct": 43.8,
+   "routine_placed_pct": 81.3,
+   "soon_placed_pct": 80.6,
+   "urgent_placed_pct": 79.9,
+   "critical_placed_pct": 80.1,
+   "routine_7d_placed_pct": 95.4,
+   "critical_new_placed_pct": 65.2,
+   "critical_median_hours_to_slot": 173.0,
+   "critical_diff_vs_default": -12.6,
+   "critical_diff_ci": [
+    -15.5,
+    -9.8
+   ],
+   "routine_diff_vs_default": 9.8,
+   "routine_diff_ci": [
+    8.8,
+    11.0
+   ]
+  }
+ },
+ "ranges": {
+  "placed_pct": [
+   77.8,
+   81.0
+  ],
+  "critical_placed_pct": [
+   77.5,
+   94.5
+  ],
+  "routine_placed_pct": [
+   68.2,
+   81.3
+  ],
+  "routine_7d_placed_pct": [
+   67.2,
+   95.4
+  ],
+  "critical_new_placed_pct": [
+   63.5,
+   92.7
+  ],
+  "same_as_default_pct": [
+   40.4,
+   100.0
+  ]
+ }
+}

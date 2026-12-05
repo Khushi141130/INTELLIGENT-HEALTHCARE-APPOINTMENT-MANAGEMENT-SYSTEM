@@ -1,0 +1,16 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.venv/
+.env
+*.db
+backend/backups/
+.pytest_cache/
+.DS_Store
+.claude/
+.playwright-mcp/
+docs/paper/
+e2e/.tmp/
+e2e/test-results/
+e2e/playwright-report/

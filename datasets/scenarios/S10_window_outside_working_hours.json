@@ -1,0 +1,45 @@
+{
+  "id": "S10",
+  "slug": "window_outside_working_hours",
+  "title": "Requested window falls outside the doctor's hours",
+  "demonstrates": "Hard constraint: the full visit must fit inside both the patient window and the availability block.",
+  "now": "2026-11-16T08:00",
+  "doctors": [
+    {
+      "id": 1,
+      "name": "Aarav Mehta",
+      "specialty_id": 1,
+      "specialty": "Cardiology"
+    }
+  ],
+  "blocks": [
+    {
+      "doctor_id": 1,
+      "day_of_week": 1,
+      "start": "09:00",
+      "end": "13:00"
+    }
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "patient_id": 101,
+      "specialty_id": 1,
+      "preferred_date": "2026-11-17",
+      "window_start": "13:00",
+      "window_end": "15:00",
+      "duration_minutes": 60,
+      "flexibility_days": 0,
+      "urgency": "medium",
+      "waited_hours": 5
+    }
+  ],
+  "expect": {
+    "placements": {
+      "1": null
+    },
+    "reason_contains": {
+      "1": "not for a 60 minute visit inside the preferred window 13:00 to 15:00"
+    }
+  }
+}

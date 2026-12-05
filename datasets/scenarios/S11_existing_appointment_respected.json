@@ -1,0 +1,53 @@
+{
+  "id": "S11",
+  "slug": "existing_appointment_respected",
+  "title": "An existing booking blocks 9:00 to 10:00",
+  "demonstrates": "Hard constraint: no overlap with the doctor's confirmed appointments.",
+  "now": "2026-11-16T08:00",
+  "doctors": [
+    {
+      "id": 1,
+      "name": "Aarav Mehta",
+      "specialty_id": 1,
+      "specialty": "Cardiology"
+    }
+  ],
+  "blocks": [
+    {
+      "doctor_id": 1,
+      "day_of_week": 1,
+      "start": "09:00",
+      "end": "13:00"
+    }
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "patient_id": 101,
+      "specialty_id": 1,
+      "preferred_date": "2026-11-17",
+      "window_start": "09:00",
+      "window_end": "11:00",
+      "duration_minutes": 30,
+      "flexibility_days": 0,
+      "urgency": "high",
+      "waited_hours": 5
+    }
+  ],
+  "expect": {
+    "placements": {
+      "1": {
+        "doctor_id": 1,
+        "start": "2026-11-17T10:00",
+        "rank": 1
+      }
+    }
+  },
+  "doctor_busy": [
+    {
+      "doctor_id": 1,
+      "start": "2026-11-17T09:00",
+      "end": "2026-11-17T10:00"
+    }
+  ]
+}

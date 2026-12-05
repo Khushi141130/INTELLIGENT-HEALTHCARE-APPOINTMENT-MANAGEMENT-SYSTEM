@@ -1,0 +1,67 @@
+{
+  "id": "S05",
+  "slug": "contention_moves_to_next_slot",
+  "title": "Two patients want 9:00; the lower priority one moves to 9:30",
+  "demonstrates": "Greedy allocation: the winner's slot is reserved and overlapping candidates are removed. The later slot scores a lower availability fit (70 instead of 100).",
+  "now": "2026-11-16T08:00",
+  "doctors": [
+    {
+      "id": 1,
+      "name": "Aarav Mehta",
+      "specialty_id": 1,
+      "specialty": "Cardiology"
+    }
+  ],
+  "blocks": [
+    {
+      "doctor_id": 1,
+      "day_of_week": 1,
+      "start": "09:00",
+      "end": "13:00"
+    }
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "patient_id": 101,
+      "specialty_id": 1,
+      "preferred_date": "2026-11-17",
+      "window_start": "09:00",
+      "window_end": "10:00",
+      "duration_minutes": 30,
+      "flexibility_days": 0,
+      "urgency": "high",
+      "waited_hours": 5
+    },
+    {
+      "id": 2,
+      "patient_id": 102,
+      "specialty_id": 1,
+      "preferred_date": "2026-11-17",
+      "window_start": "09:00",
+      "window_end": "10:00",
+      "duration_minutes": 30,
+      "flexibility_days": 0,
+      "urgency": "medium",
+      "waited_hours": 5
+    }
+  ],
+  "expect": {
+    "placements": {
+      "1": {
+        "doctor_id": 1,
+        "start": "2026-11-17T09:00",
+        "rank": 1
+      },
+      "2": {
+        "doctor_id": 1,
+        "start": "2026-11-17T09:30",
+        "rank": 2
+      }
+    },
+    "availability_score": {
+      "1": 100.0,
+      "2": 70.0
+    }
+  }
+}

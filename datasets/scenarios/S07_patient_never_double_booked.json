@@ -1,0 +1,75 @@
+{
+  "id": "S07",
+  "slug": "patient_never_double_booked",
+  "title": "One patient, two specialties, same morning",
+  "demonstrates": "Hard constraint: no overlap for the patient. The dermatologist is free at 9:00, but the patient is already with cardiology, so dermatology goes to 9:30.",
+  "now": "2026-11-16T08:00",
+  "doctors": [
+    {
+      "id": 1,
+      "name": "Aarav Mehta",
+      "specialty_id": 1,
+      "specialty": "Cardiology"
+    },
+    {
+      "id": 2,
+      "name": "Rohan Iyer",
+      "specialty_id": 2,
+      "specialty": "Dermatology"
+    }
+  ],
+  "blocks": [
+    {
+      "doctor_id": 1,
+      "day_of_week": 1,
+      "start": "09:00",
+      "end": "13:00"
+    },
+    {
+      "doctor_id": 2,
+      "day_of_week": 1,
+      "start": "09:00",
+      "end": "13:00"
+    }
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "patient_id": 7,
+      "specialty_id": 1,
+      "preferred_date": "2026-11-17",
+      "window_start": "09:00",
+      "window_end": "10:00",
+      "duration_minutes": 30,
+      "flexibility_days": 0,
+      "urgency": "high",
+      "waited_hours": 5
+    },
+    {
+      "id": 2,
+      "patient_id": 7,
+      "specialty_id": 2,
+      "preferred_date": "2026-11-17",
+      "window_start": "09:00",
+      "window_end": "10:00",
+      "duration_minutes": 30,
+      "flexibility_days": 0,
+      "urgency": "medium",
+      "waited_hours": 5
+    }
+  ],
+  "expect": {
+    "placements": {
+      "1": {
+        "doctor_id": 1,
+        "start": "2026-11-17T09:00",
+        "rank": 1
+      },
+      "2": {
+        "doctor_id": 2,
+        "start": "2026-11-17T09:30",
+        "rank": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "S13",
+  "slug": "past_slots_skipped",
+  "title": "Same-day request at 10:05: earlier slots are skipped",
+  "demonstrates": "Hard constraint: slots must start in the future, on the 15-minute grid.",
+  "now": "2026-11-17T10:05",
+  "doctors": [
+    {
+      "id": 1,
+      "name": "Aarav Mehta",
+      "specialty_id": 1,
+      "specialty": "Cardiology"
+    }
+  ],
+  "blocks": [
+    {
+      "doctor_id": 1,
+      "day_of_week": 1,
+      "start": "09:00",
+      "end": "13:00"
+    }
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "patient_id": 101,
+      "specialty_id": 1,
+      "preferred_date": "2026-11-17",
+      "window_start": "09:00",
+      "window_end": "12:00",
+      "duration_minutes": 30,
+      "flexibility_days": 0,
+      "urgency": "critical",
+      "waited_hours": 3
+    }
+  ],
+  "expect": {
+    "placements": {
+      "1": {
+        "doctor_id": 1,
+        "start": "2026-11-17T10:15",
+        "rank": 1
+      }
+    }
+  }
+}

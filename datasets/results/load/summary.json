@@ -1,0 +1,138 @@
+{
+  "run_at": "2026-12-05T12:14:19",
+  "seconds_per_level": 15,
+  "server": "one uvicorn process, SQLite, synthetic Khushi Clinic",
+  "phase_a": [
+    {
+      "users": 1,
+      "seconds": 15.2,
+      "requests": 132,
+      "throughput_rps": 8.7,
+      "median_ms": 120.3,
+      "p95_ms": 300.3,
+      "max_ms": 304.1,
+      "light_median_ms": 2.3,
+      "light_p95_ms": 3.6,
+      "heavy_median_ms": 125.4,
+      "heavy_p95_ms": 300.8,
+      "server_errors": 0,
+      "client_errors": 0
+    },
+    {
+      "users": 10,
+      "seconds": 15.2,
+      "requests": 2366,
+      "throughput_rps": 156.1,
+      "median_ms": 19.2,
+      "p95_ms": 160.1,
+      "max_ms": 4652.7,
+      "light_median_ms": 19.1,
+      "light_p95_ms": 158.6,
+      "heavy_median_ms": 2518.7,
+      "heavy_p95_ms": 4131.3,
+      "server_errors": 0,
+      "client_errors": 0
+    },
+    {
+      "users": 25,
+      "seconds": 16.3,
+      "requests": 1938,
+      "throughput_rps": 118.8,
+      "median_ms": 133.9,
+      "p95_ms": 351.5,
+      "max_ms": 10825.6,
+      "light_median_ms": 133.4,
+      "light_p95_ms": 343.6,
+      "heavy_median_ms": 7694.1,
+      "heavy_p95_ms": 10154.0,
+      "server_errors": 0,
+      "client_errors": 0
+    },
+    {
+      "users": 50,
+      "seconds": 16.5,
+      "requests": 1349,
+      "throughput_rps": 81.6,
+      "median_ms": 482.6,
+      "p95_ms": 1076.3,
+      "max_ms": 8438.2,
+      "light_median_ms": 478.0,
+      "light_p95_ms": 1048.3,
+      "heavy_median_ms": 3995.9,
+      "heavy_p95_ms": 8104.7,
+      "server_errors": 0,
+      "client_errors": 0
+    }
+  ],
+  "phase_b": {
+    "integrity_before": {
+      "doctor_overlaps": 0,
+      "patient_overlaps": 1,
+      "requests_with_two_live_appointments": 0,
+      "overlapping_proposals": 0,
+      "requests_with_two_proposals": 0
+    },
+    "concurrent_bookings": {
+      "sent": 40,
+      "created": 40,
+      "server_errors": 0,
+      "median_ms": 107.6
+    },
+    "concurrent_scheduler_runs": {
+      "sent": 6,
+      "succeeded": 6,
+      "recommendations_created": 65,
+      "server_errors": 0,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "integrity_after": {
+        "doctor_overlaps": 0,
+        "patient_overlaps": 1,
+        "requests_with_two_live_appointments": 0,
+        "overlapping_proposals": 0,
+        "requests_with_two_proposals": 0,
+        "new_violations": {
+          "doctor_overlaps": 0,
+          "patient_overlaps": 0,
+          "requests_with_two_live_appointments": 0,
+          "overlapping_proposals": 0,
+          "requests_with_two_proposals": 0
+        },
+        "passed": true
+      }
+    },
+    "double_confirm": {
+      "recommendations": 15,
+      "exactly_one_confirmed": 15,
+      "both_confirmed": 0,
+      "server_errors": 0
+    },
+    "override_race": {
+      "sent": 10,
+      "succeeded": 1,
+      "refused_409": 9,
+      "server_errors": 0
+    },
+    "integrity_final": {
+      "doctor_overlaps": 0,
+      "patient_overlaps": 1,
+      "requests_with_two_live_appointments": 0,
+      "overlapping_proposals": 0,
+      "requests_with_two_proposals": 0,
+      "new_violations": {
+        "doctor_overlaps": 0,
+        "patient_overlaps": 0,
+        "requests_with_two_live_appointments": 0,
+        "overlapping_proposals": 0,
+        "requests_with_two_proposals": 0
+      },
+      "passed": true
+    }
+  }
+}

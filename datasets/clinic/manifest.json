@@ -1,0 +1,121 @@
+{
+  "seed": 20261116,
+  "anchor_monday": "2026-11-16",
+  "params": {
+    "specialty_mix": {
+      "General Medicine": 0.42,
+      "Pediatrics": 0.14,
+      "Orthopedics": 0.19,
+      "Cardiology": 0.1,
+      "Dermatology": 0.09,
+      "Neurology": 0.06
+    },
+    "durations": {
+      "General Medicine": {
+        "15": 0.25,
+        "30": 0.65,
+        "45": 0.1
+      },
+      "Pediatrics": {
+        "15": 0.35,
+        "30": 0.65
+      },
+      "Orthopedics": {
+        "30": 0.5,
+        "45": 0.3,
+        "60": 0.2
+      },
+      "Cardiology": {
+        "30": 0.4,
+        "45": 0.35,
+        "60": 0.25
+      },
+      "Dermatology": {
+        "15": 0.4,
+        "30": 0.6
+      },
+      "Neurology": {
+        "45": 0.55,
+        "60": 0.45
+      }
+    },
+    "urgency_mix": {
+      "low": 0.3,
+      "medium": 0.45,
+      "high": 0.2,
+      "critical": 0.05
+    },
+    "age_mix": {
+      "0-17": 0.22,
+      "18-44": 0.38,
+      "45-64": 0.23,
+      "65+": 0.17
+    },
+    "booking_curve": [
+      0.72,
+      0.48,
+      0.25
+    ],
+    "specialty_pressure": {
+      "General Medicine": 1.0,
+      "Pediatrics": 0.9,
+      "Orthopedics": 1.0,
+      "Cardiology": 1.25,
+      "Dermatology": 0.85,
+      "Neurology": 1.0
+    },
+    "history_weeks": 2,
+    "history_utilization": 0.55,
+    "history_cancel_rate": 0.08,
+    "confirm_delay_median_h": 18.0,
+    "confirm_delay_sigma": 0.8,
+    "pending_requests": 60,
+    "pending_wait_mean_h": 60.0,
+    "flex_mix": {
+      "0": 0.15,
+      "1": 0.2,
+      "2": 0.3,
+      "3": 0.2,
+      "5": 0.15
+    },
+    "window_mix": {
+      "morning": 0.35,
+      "afternoon": 0.25,
+      "all_day": 0.3,
+      "narrow": 0.1
+    },
+    "patients": 150
+  },
+  "counts": {
+    "doctors_total": 16,
+    "doctors_added": 8,
+    "patients": 150,
+    "history_visits": 662,
+    "upcoming_visits": 883,
+    "pending_requests": 65,
+    "closed_requests": 10
+  },
+  "realised": {
+    "upcoming_booked_pct_by_week": [
+      65.7,
+      43.9,
+      24.8
+    ],
+    "history_booked_pct": 51.9,
+    "pending_by_specialty": {
+      "General Medicine": 24,
+      "Orthopedics": 12,
+      "Pediatrics": 13,
+      "Dermatology": 7,
+      "Cardiology": 7,
+      "Neurology": 2
+    },
+    "pending_by_urgency": {
+      "high": 13,
+      "medium": 26,
+      "critical": 5,
+      "low": 21
+    },
+    "history_cancelled": 48
+  }
+}

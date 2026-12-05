@@ -1,0 +1,62 @@
+{
+  "id": "S02",
+  "slug": "waiting_prevents_starvation",
+  "title": "A week of waiting lifts a medium request above a fresh urgent one",
+  "demonstrates": "Waiting time (30%) caps at 100 after 7 days, so low-priority patients cannot be starved forever.",
+  "now": "2026-11-16T08:00",
+  "doctors": [
+    {
+      "id": 1,
+      "name": "Aarav Mehta",
+      "specialty_id": 1,
+      "specialty": "Cardiology"
+    }
+  ],
+  "blocks": [
+    {
+      "doctor_id": 1,
+      "day_of_week": 1,
+      "start": "09:00",
+      "end": "13:00"
+    }
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "patient_id": 101,
+      "specialty_id": 1,
+      "preferred_date": "2026-11-17",
+      "window_start": "09:00",
+      "window_end": "09:30",
+      "duration_minutes": 30,
+      "flexibility_days": 0,
+      "urgency": "medium",
+      "waited_hours": 168
+    },
+    {
+      "id": 2,
+      "patient_id": 102,
+      "specialty_id": 1,
+      "preferred_date": "2026-11-17",
+      "window_start": "09:00",
+      "window_end": "09:30",
+      "duration_minutes": 30,
+      "flexibility_days": 0,
+      "urgency": "high",
+      "waited_hours": 0.5
+    }
+  ],
+  "expect": {
+    "placements": {
+      "1": {
+        "doctor_id": 1,
+        "start": "2026-11-17T09:00",
+        "rank": 1
+      },
+      "2": null
+    },
+    "total_score": {
+      "1": 75.0
+    }
+  }
+}

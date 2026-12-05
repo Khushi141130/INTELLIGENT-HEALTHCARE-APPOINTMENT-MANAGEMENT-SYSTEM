@@ -1,0 +1,64 @@
+{
+  "id": "S04",
+  "slug": "tie_lowest_id_wins",
+  "title": "Same score and same submission time: the lower request ID wins",
+  "demonstrates": "Tie-break rule 2 makes the engine fully deterministic.",
+  "now": "2026-11-16T08:00",
+  "doctors": [
+    {
+      "id": 1,
+      "name": "Aarav Mehta",
+      "specialty_id": 1,
+      "specialty": "Cardiology"
+    }
+  ],
+  "blocks": [
+    {
+      "doctor_id": 1,
+      "day_of_week": 1,
+      "start": "09:00",
+      "end": "13:00"
+    }
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "patient_id": 101,
+      "specialty_id": 1,
+      "preferred_date": "2026-11-17",
+      "window_start": "09:00",
+      "window_end": "09:30",
+      "duration_minutes": 30,
+      "flexibility_days": 0,
+      "urgency": "medium",
+      "waited_hours": null,
+      "created_at": "2026-11-15T22:00:00"
+    },
+    {
+      "id": 2,
+      "patient_id": 102,
+      "specialty_id": 1,
+      "preferred_date": "2026-11-17",
+      "window_start": "09:00",
+      "window_end": "09:30",
+      "duration_minutes": 30,
+      "flexibility_days": 0,
+      "urgency": "medium",
+      "waited_hours": null,
+      "created_at": "2026-11-15T22:00:00"
+    }
+  ],
+  "expect": {
+    "placements": {
+      "1": {
+        "doctor_id": 1,
+        "start": "2026-11-17T09:00",
+        "rank": 1
+      },
+      "2": null
+    },
+    "reason_contains": {
+      "1": "the lower request ID won the tie"
+    }
+  }
+}

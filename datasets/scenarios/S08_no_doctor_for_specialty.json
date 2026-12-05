@@ -1,0 +1,45 @@
+{
+  "id": "S08",
+  "slug": "no_doctor_for_specialty",
+  "title": "No doctor offers the requested specialty",
+  "demonstrates": "Hard constraint: specialty match. The explanation names the failing constraint.",
+  "now": "2026-11-16T08:00",
+  "doctors": [
+    {
+      "id": 1,
+      "name": "Aarav Mehta",
+      "specialty_id": 1,
+      "specialty": "Cardiology"
+    }
+  ],
+  "blocks": [
+    {
+      "doctor_id": 1,
+      "day_of_week": 1,
+      "start": "09:00",
+      "end": "13:00"
+    }
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "patient_id": 101,
+      "specialty_id": 3,
+      "preferred_date": "2026-11-17",
+      "window_start": "09:00",
+      "window_end": "09:30",
+      "duration_minutes": 30,
+      "flexibility_days": 0,
+      "urgency": "high",
+      "waited_hours": 5
+    }
+  ],
+  "expect": {
+    "placements": {
+      "1": null
+    },
+    "reason_contains": {
+      "1": "No active doctor matches the requested specialty"
+    }
+  }
+}

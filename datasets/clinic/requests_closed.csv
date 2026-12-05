@@ -1,0 +1,11 @@
+request_status,patient_email,specialty,preferred_date,window_start,window_end,duration_minutes,flexibility_days,urgency,reason,age_hours,rejection_reason
+rejected,emily.thomas61@example.com,Pediatrics,2026-11-20,09:00,13:00,30,1,low,Well-child visit,142.7,Cosmetic procedures are not offered at this clinic.
+rejected,maya.chen10@example.com,Pediatrics,2026-11-16,09:00,13:00,30,1,medium,Asthma check,197.1,Duplicate of an existing request.
+rejected,naveen.das6@example.com,Orthopedics,2026-11-19,09:00,13:00,30,1,medium,Wrist pain when typing,178.7,Referred to the emergency department instead.
+rejected,amit.agarwal113@example.com,Dermatology,2026-11-17,09:00,13:00,30,1,low,Changing mole check,190.0,Requires a specialist referral first.
+cancelled,nia.brown63@example.com,Orthopedics,2026-11-20,09:00,13:00,30,1,medium,Shoulder stiffness,30.7,
+cancelled,hana.yadav70@example.com,Pediatrics,2026-11-18,09:00,13:00,30,1,low,Asthma check,198.5,
+cancelled,olivia.okafor83@example.com,Neurology,2026-11-18,09:00,13:00,30,1,medium,Frequent migraines,73.8,
+cancelled,elena.silva141@example.com,General Medicine,2026-11-18,09:00,13:00,30,1,low,Annual physical and blood work,40.7,
+cancelled,lakshmi.pandey135@example.com,General Medicine,2026-11-18,09:00,13:00,30,1,medium,Seasonal allergy flare,138.2,
+cancelled,aanya.johnson139@example.com,Orthopedics,2026-11-20,09:00,13:00,30,1,low,Ankle sprain follow-up,105.1,

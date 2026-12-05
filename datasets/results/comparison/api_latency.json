@@ -1,0 +1,76 @@
+{
+  "rows": [
+    {
+      "endpoint": "POST /auth/login",
+      "calls": 50,
+      "median_ms": 382.7,
+      "p95_ms": 386.1,
+      "max_ms": 455.9
+    },
+    {
+      "endpoint": "GET /auth/me",
+      "calls": 50,
+      "median_ms": 1.4,
+      "p95_ms": 1.5,
+      "max_ms": 1.7
+    },
+    {
+      "endpoint": "GET /specialties",
+      "calls": 50,
+      "median_ms": 1.2,
+      "p95_ms": 1.3,
+      "max_ms": 1.7
+    },
+    {
+      "endpoint": "GET /patient/requests",
+      "calls": 50,
+      "median_ms": 8.3,
+      "p95_ms": 9.2,
+      "max_ms": 28.0
+    },
+    {
+      "endpoint": "GET /doctor/appointments",
+      "calls": 50,
+      "median_ms": 45.4,
+      "p95_ms": 48.6,
+      "max_ms": 65.2
+    },
+    {
+      "endpoint": "GET /doctor/schedule",
+      "calls": 50,
+      "median_ms": 3.7,
+      "p95_ms": 3.9,
+      "max_ms": 3.9
+    },
+    {
+      "endpoint": "GET /admin/analytics",
+      "calls": 50,
+      "median_ms": 285.5,
+      "p95_ms": 306.0,
+      "max_ms": 310.9
+    },
+    {
+      "endpoint": "GET /admin/queue",
+      "calls": 50,
+      "median_ms": 139.9,
+      "p95_ms": 160.3,
+      "max_ms": 227.6
+    },
+    {
+      "endpoint": "GET /admin/audit-logs",
+      "calls": 50,
+      "median_ms": 3.0,
+      "p95_ms": 3.2,
+      "max_ms": 3.3
+    },
+    {
+      "endpoint": "POST /admin/scheduler/run (75 pending)",
+      "calls": 5,
+      "median_ms": 223.4,
+      "p95_ms": 225.8,
+      "max_ms": 225.9
+    }
+  ],
+  "queue_size": 75,
+  "scheduler_status_last": 200
+}

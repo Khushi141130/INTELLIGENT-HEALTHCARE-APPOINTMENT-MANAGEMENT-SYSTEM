@@ -1,0 +1,24 @@
+{
+  "base": "http://localhost:5191",
+  "captured": "2026-12-05T20:16:36.176Z",
+  "shots": [
+    "c01_login",
+    "c02_admin_analytics",
+    "c03_admin_queue",
+    "c04_queue_why_dialog",
+    "c05_override_dialog",
+    "c06_scheduler_run",
+    "c07_admin_recommendations",
+    "c08_audit_logs",
+    "c09_users",
+    "c10_doctor_dashboard",
+    "c11_doctor_recommendations",
+    "c12_doctor_schedule",
+    "c13_doctor_availability",
+    "c14_patient_dashboard",
+    "c15_patient_booking_form",
+    "c16_patient_requests",
+    "c17_patient_recommendations",
+    "c18_mobile_patient"
+  ]
+}

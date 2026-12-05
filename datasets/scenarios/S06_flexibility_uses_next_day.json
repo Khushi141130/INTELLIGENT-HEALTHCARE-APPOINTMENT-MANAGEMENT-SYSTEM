@@ -1,0 +1,72 @@
+{
+  "id": "S06",
+  "slug": "flexibility_uses_next_day",
+  "title": "Flexible patient is placed on the next day when the preferred day is full",
+  "demonstrates": "Flexible days widen the search. A later day lowers the date-proximity part of availability fit (70% weight).",
+  "now": "2026-11-16T08:00",
+  "doctors": [
+    {
+      "id": 1,
+      "name": "Aarav Mehta",
+      "specialty_id": 1,
+      "specialty": "Cardiology"
+    }
+  ],
+  "blocks": [
+    {
+      "doctor_id": 1,
+      "day_of_week": 1,
+      "start": "09:00",
+      "end": "09:30"
+    },
+    {
+      "doctor_id": 1,
+      "day_of_week": 2,
+      "start": "09:00",
+      "end": "09:30"
+    }
+  ],
+  "requests": [
+    {
+      "id": 1,
+      "patient_id": 101,
+      "specialty_id": 1,
+      "preferred_date": "2026-11-17",
+      "window_start": "09:00",
+      "window_end": "09:30",
+      "duration_minutes": 30,
+      "flexibility_days": 0,
+      "urgency": "critical",
+      "waited_hours": 1
+    },
+    {
+      "id": 2,
+      "patient_id": 102,
+      "specialty_id": 1,
+      "preferred_date": "2026-11-17",
+      "window_start": "09:00",
+      "window_end": "09:30",
+      "duration_minutes": 30,
+      "flexibility_days": 1,
+      "urgency": "low",
+      "waited_hours": 1
+    }
+  ],
+  "expect": {
+    "placements": {
+      "1": {
+        "doctor_id": 1,
+        "start": "2026-11-17T09:00",
+        "rank": 1
+      },
+      "2": {
+        "doctor_id": 1,
+        "start": "2026-11-18T09:00",
+        "rank": 2
+      }
+    },
+    "availability_score": {
+      "2": 65.0
+    }
+  }
+}

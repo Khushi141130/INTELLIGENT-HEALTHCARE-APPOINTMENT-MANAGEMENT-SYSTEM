@@ -1,0 +1,501 @@
+{
+  "generated": "2026-11-16T04:41:47",
+  "machine": "arm64",
+  "python": "3.12.16",
+  "now": "2026-11-16T07:00:00",
+  "doctors": 16,
+  "seeds": 30,
+  "loads": {
+    "normal": 100,
+    "overload": 400
+  },
+  "loads_detail": {
+    "normal": {
+      "fcfs": {
+        "requests": 3000,
+        "placed": 2759,
+        "placed_pct": 92.0,
+        "placed_ci": [
+          90.9,
+          92.9
+        ],
+        "valid_placed": 2759,
+        "valid_placed_pct": 92.0,
+        "invalid": 0,
+        "invalid_pct_of_placed": 0.0,
+        "invalid_ci": [
+          0.0,
+          0.1
+        ],
+        "overlapping": 0,
+        "overlapping_pct_of_placed": 0.0,
+        "explained": null,
+        "reruns_identical": 30,
+        "reruns": 30,
+        "runtime_ms_median": 62.62,
+        "runtime_ms_mean": 62.85,
+        "runtime_ms_sd": 8.72,
+        "runtime_ms_min": 49.4,
+        "runtime_ms_max": 83.03,
+        "by_urgency": {
+          "routine": {
+            "requests": 846,
+            "placed": 770,
+            "placed_pct": 91.0,
+            "valid_placed_pct": 91.0,
+            "median_hours_to_slot": 170.0
+          },
+          "soon": {
+            "requests": 1393,
+            "placed": 1281,
+            "placed_pct": 92.0,
+            "valid_placed_pct": 92.0,
+            "median_hours_to_slot": 170.5
+          },
+          "urgent": {
+            "requests": 619,
+            "placed": 572,
+            "placed_pct": 92.4,
+            "valid_placed_pct": 92.4,
+            "median_hours_to_slot": 172.6
+          },
+          "critical": {
+            "requests": 142,
+            "placed": 136,
+            "placed_pct": 95.8,
+            "valid_placed_pct": 95.8,
+            "median_hours_to_slot": 137.5
+          }
+        },
+        "violations_by_rule": {},
+        "unplaced_reasons": {
+          "every fitting slot already booked": 185,
+          "window or length does not fit": 16,
+          "no doctor on requested dates": 40
+        }
+      },
+      "priority_only": {
+        "requests": 3000,
+        "placed": 2960,
+        "placed_pct": 98.7,
+        "placed_ci": [
+          98.2,
+          99.0
+        ],
+        "valid_placed": 304,
+        "valid_placed_pct": 10.1,
+        "invalid": 2656,
+        "invalid_pct_of_placed": 89.7,
+        "invalid_ci": [
+          88.6,
+          90.8
+        ],
+        "overlapping": 2538,
+        "overlapping_pct_of_placed": 85.7,
+        "explained": null,
+        "reruns_identical": 30,
+        "reruns": 30,
+        "runtime_ms_median": 2.96,
+        "runtime_ms_mean": 2.97,
+        "runtime_ms_sd": 0.05,
+        "runtime_ms_min": 2.88,
+        "runtime_ms_max": 3.11,
+        "by_urgency": {
+          "routine": {
+            "requests": 846,
+            "placed": 830,
+            "placed_pct": 98.1,
+            "valid_placed_pct": 8.9,
+            "median_hours_to_slot": 199.0
+          },
+          "soon": {
+            "requests": 1393,
+            "placed": 1376,
+            "placed_pct": 98.8,
+            "valid_placed_pct": 9.7,
+            "median_hours_to_slot": 194.0
+          },
+          "urgent": {
+            "requests": 619,
+            "placed": 614,
+            "placed_pct": 99.2,
+            "valid_placed_pct": 12.4,
+            "median_hours_to_slot": 194.0
+          },
+          "critical": {
+            "requests": 142,
+            "placed": 140,
+            "placed_pct": 98.6,
+            "valid_placed_pct": 12.0,
+            "median_hours_to_slot": 199.0
+          }
+        },
+        "violations_by_rule": {
+          "overlaps an existing booking": 1930,
+          "double-books the doctor": 1841,
+          "double-books the patient": 251,
+          "outside doctor hours": 156
+        },
+        "unplaced_reasons": {}
+      },
+      "proposed": {
+        "requests": 3000,
+        "placed": 2753,
+        "placed_pct": 91.8,
+        "placed_ci": [
+          90.7,
+          92.7
+        ],
+        "valid_placed": 2753,
+        "valid_placed_pct": 91.8,
+        "invalid": 0,
+        "invalid_pct_of_placed": 0.0,
+        "invalid_ci": [
+          0.0,
+          0.1
+        ],
+        "overlapping": 0,
+        "overlapping_pct_of_placed": 0.0,
+        "explained": 3000,
+        "reruns_identical": 30,
+        "reruns": 30,
+        "runtime_ms_median": 91.31,
+        "runtime_ms_mean": 91.35,
+        "runtime_ms_sd": 12.13,
+        "runtime_ms_min": 72.28,
+        "runtime_ms_max": 119.76,
+        "by_urgency": {
+          "routine": {
+            "requests": 846,
+            "placed": 751,
+            "placed_pct": 88.8,
+            "valid_placed_pct": 88.8,
+            "median_hours_to_slot": 170.2
+          },
+          "soon": {
+            "requests": 1393,
+            "placed": 1286,
+            "placed_pct": 92.3,
+            "valid_placed_pct": 92.3,
+            "median_hours_to_slot": 170.5
+          },
+          "urgent": {
+            "requests": 619,
+            "placed": 577,
+            "placed_pct": 93.2,
+            "valid_placed_pct": 93.2,
+            "median_hours_to_slot": 171.5
+          },
+          "critical": {
+            "requests": 142,
+            "placed": 139,
+            "placed_pct": 97.9,
+            "valid_placed_pct": 97.9,
+            "median_hours_to_slot": 103.0
+          }
+        },
+        "violations_by_rule": {},
+        "unplaced_reasons": {
+          "taken by higher-priority requests": 79,
+          "every fitting slot already booked": 112,
+          "window or length does not fit": 16,
+          "no doctor on requested dates": 40
+        }
+      },
+      "paired_proposed_minus_fcfs": {
+        "critical": {
+          "mean_diff_points": 1.9,
+          "ci": [
+            0.0,
+            4.4
+          ],
+          "better": 3,
+          "equal": 27,
+          "worse": 0,
+          "seeds": 30
+        },
+        "urgent_or_critical": {
+          "mean_diff_points": 0.9,
+          "ci": [
+            0.2,
+            1.7
+          ],
+          "better": 8,
+          "equal": 21,
+          "worse": 1,
+          "seeds": 30
+        },
+        "routine": {
+          "mean_diff_points": -2.3,
+          "ci": [
+            -3.3,
+            -1.3
+          ],
+          "better": 0,
+          "equal": 17,
+          "worse": 13,
+          "seeds": 30
+        }
+      },
+      "control_chart": {
+        "center": 91.35,
+        "lcl": 52.52,
+        "ucl": 130.17,
+        "outside": 0
+      }
+    },
+    "overload": {
+      "fcfs": {
+        "requests": 12000,
+        "placed": 9680,
+        "placed_pct": 80.7,
+        "placed_ci": [
+          80.0,
+          81.4
+        ],
+        "valid_placed": 9680,
+        "valid_placed_pct": 80.7,
+        "invalid": 0,
+        "invalid_pct_of_placed": 0.0,
+        "invalid_ci": [
+          -0.0,
+          0.0
+        ],
+        "overlapping": 0,
+        "overlapping_pct_of_placed": 0.0,
+        "explained": null,
+        "reruns_identical": 30,
+        "reruns": 30,
+        "runtime_ms_median": 244.03,
+        "runtime_ms_mean": 245.44,
+        "runtime_ms_sd": 13.89,
+        "runtime_ms_min": 210.29,
+        "runtime_ms_max": 268.33,
+        "by_urgency": {
+          "routine": {
+            "requests": 3697,
+            "placed": 3007,
+            "placed_pct": 81.3,
+            "valid_placed_pct": 81.3,
+            "median_hours_to_slot": 175.0
+          },
+          "soon": {
+            "requests": 5333,
+            "placed": 4299,
+            "placed_pct": 80.6,
+            "valid_placed_pct": 80.6,
+            "median_hours_to_slot": 175.0
+          },
+          "urgent": {
+            "requests": 2387,
+            "placed": 1907,
+            "placed_pct": 79.9,
+            "valid_placed_pct": 79.9,
+            "median_hours_to_slot": 173.0
+          },
+          "critical": {
+            "requests": 583,
+            "placed": 467,
+            "placed_pct": 80.1,
+            "valid_placed_pct": 80.1,
+            "median_hours_to_slot": 173.0
+          }
+        },
+        "violations_by_rule": {},
+        "unplaced_reasons": {
+          "every fitting slot already booked": 2100,
+          "no doctor on requested dates": 145,
+          "window or length does not fit": 75
+        }
+      },
+      "priority_only": {
+        "requests": 12000,
+        "placed": 11855,
+        "placed_pct": 98.8,
+        "placed_ci": [
+          98.6,
+          99.0
+        ],
+        "valid_placed": 296,
+        "valid_placed_pct": 2.5,
+        "invalid": 11559,
+        "invalid_pct_of_placed": 97.5,
+        "invalid_ci": [
+          97.2,
+          97.8
+        ],
+        "overlapping": 11340,
+        "overlapping_pct_of_placed": 95.7,
+        "explained": null,
+        "reruns_identical": 30,
+        "reruns": 30,
+        "runtime_ms_median": 11.95,
+        "runtime_ms_mean": 11.94,
+        "runtime_ms_sd": 0.17,
+        "runtime_ms_min": 11.71,
+        "runtime_ms_max": 12.58,
+        "by_urgency": {
+          "routine": {
+            "requests": 3697,
+            "placed": 3655,
+            "placed_pct": 98.9,
+            "valid_placed_pct": 2.5,
+            "median_hours_to_slot": 199.0
+          },
+          "soon": {
+            "requests": 5333,
+            "placed": 5270,
+            "placed_pct": 98.8,
+            "valid_placed_pct": 2.7,
+            "median_hours_to_slot": 199.0
+          },
+          "urgent": {
+            "requests": 2387,
+            "placed": 2356,
+            "placed_pct": 98.7,
+            "valid_placed_pct": 2.0,
+            "median_hours_to_slot": 175.0
+          },
+          "critical": {
+            "requests": 583,
+            "placed": 574,
+            "placed_pct": 98.5,
+            "valid_placed_pct": 2.4,
+            "median_hours_to_slot": 200.0
+          }
+        },
+        "violations_by_rule": {
+          "overlaps an existing booking": 7723,
+          "double-books the doctor": 10566,
+          "double-books the patient": 2005,
+          "outside doctor hours": 649
+        },
+        "unplaced_reasons": {}
+      },
+      "proposed": {
+        "requests": 12000,
+        "placed": 9613,
+        "placed_pct": 80.1,
+        "placed_ci": [
+          79.4,
+          80.8
+        ],
+        "valid_placed": 9613,
+        "valid_placed_pct": 80.1,
+        "invalid": 0,
+        "invalid_pct_of_placed": 0.0,
+        "invalid_ci": [
+          0.0,
+          0.0
+        ],
+        "overlapping": 0,
+        "overlapping_pct_of_placed": 0.0,
+        "explained": 12000,
+        "reruns_identical": 30,
+        "reruns": 30,
+        "runtime_ms_median": 592.49,
+        "runtime_ms_mean": 589.27,
+        "runtime_ms_sd": 36.64,
+        "runtime_ms_min": 492.68,
+        "runtime_ms_max": 672.79,
+        "by_urgency": {
+          "routine": {
+            "requests": 3697,
+            "placed": 2646,
+            "placed_pct": 71.6,
+            "valid_placed_pct": 71.6,
+            "median_hours_to_slot": 177.0
+          },
+          "soon": {
+            "requests": 5333,
+            "placed": 4287,
+            "placed_pct": 80.4,
+            "valid_placed_pct": 80.4,
+            "median_hours_to_slot": 175.0
+          },
+          "urgent": {
+            "requests": 2387,
+            "placed": 2138,
+            "placed_pct": 89.6,
+            "valid_placed_pct": 89.6,
+            "median_hours_to_slot": 171.0
+          },
+          "critical": {
+            "requests": 583,
+            "placed": 542,
+            "placed_pct": 93.0,
+            "valid_placed_pct": 93.0,
+            "median_hours_to_slot": 170.2
+          }
+        },
+        "violations_by_rule": {},
+        "unplaced_reasons": {
+          "taken by higher-priority requests": 1755,
+          "every fitting slot already booked": 412,
+          "no doctor on requested dates": 145,
+          "window or length does not fit": 75
+        }
+      },
+      "paired_proposed_minus_fcfs": {
+        "critical": {
+          "mean_diff_points": 12.6,
+          "ci": [
+            9.8,
+            15.5
+          ],
+          "better": 25,
+          "equal": 5,
+          "worse": 0,
+          "seeds": 30
+        },
+        "urgent_or_critical": {
+          "mean_diff_points": 10.3,
+          "ci": [
+            9.1,
+            11.7
+          ],
+          "better": 30,
+          "equal": 0,
+          "worse": 0,
+          "seeds": 30
+        },
+        "routine": {
+          "mean_diff_points": -9.8,
+          "ci": [
+            -11.0,
+            -8.8
+          ],
+          "better": 0,
+          "equal": 0,
+          "worse": 30,
+          "seeds": 30
+        }
+      },
+      "control_chart": {
+        "center": 589.27,
+        "lcl": 486.5,
+        "ucl": 692.04,
+        "outside": 0
+      }
+    }
+  },
+  "scaling": {
+    "runs": 50,
+    "slope_ms_per_request": 1.561,
+    "intercept_ms": -43.45,
+    "pearson_r": 0.993,
+    "r2": 0.986,
+    "median_ms_by_size": {
+      "25": 18.1,
+      "50": 43.3,
+      "100": 96.1,
+      "200": 245.0,
+      "400": 603.1
+    }
+  },
+  "known_answer": {
+    "runs": 48,
+    "passed": 48,
+    "distinct_output_hashes": 1
+  }
+}
