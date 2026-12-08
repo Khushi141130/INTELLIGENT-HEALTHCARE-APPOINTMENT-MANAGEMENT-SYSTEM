@@ -4,7 +4,7 @@ import { api } from '../../api/client.js'
 import { Card, ErrorState, Loading, PageHeader, StatCard } from '../../components/ui.jsx'
 import { useTheme } from '../../context/ThemeContext.jsx'
 import { useFetch } from '../../hooks/useFetch.js'
-import { STATUS } from '../../utils/format.js'
+import { STATUS, URGENCY } from '../../utils/format.js'
 
 const PIE_COLORS = { pending: '#F59E0B', recommended: '#4F93F7', confirmed: '#10B981', rejected: '#F43F5E', cancelled: '#94A3B8' }
 
@@ -105,7 +105,7 @@ export default function AdminDashboard() {
             <ul className="space-y-2.5">
               {data.pending_by_urgency.map((u) => (
                 <li key={u.urgency} className="flex items-center gap-3 text-sm">
-                  <span className="w-16 font-semibold capitalize">{u.urgency}</span>
+                  <span className="w-16 font-semibold">{URGENCY[u.urgency]?.label ?? u.urgency}</span>
                   <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-brand-100 dark:bg-white/10">
                     <span className="block h-full rounded-full bg-brand-600" style={{ width: `${kpis.pending_requests ? (u.count / kpis.pending_requests) * 100 : 0}%` }} />
                   </span>

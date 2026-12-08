@@ -6,7 +6,9 @@ Explainable, priority based appointment scheduling for clinics. Patients request
 
 ## Run it
 
-Two terminals. Python 3.10+ and Node 18+.
+**For a live demo:** `./start-demo.sh --reset` reloads the clinic data, starts both servers, and opens http://localhost:5173. The 3-minute demo script is in [DEMO.md](DEMO.md).
+
+For a first-time setup, use two terminals. Python 3.10+ and Node 18+.
 
 ```bash
 # 1. API  (http://127.0.0.1:8000, docs at /docs)
@@ -69,7 +71,8 @@ backend/
     main.py            app, CORS, startup (create tables + seed)
     config.py          env settings
     database.py        engine, session, SQLite foreign keys
-    models.py          9 SQLAlchemy models
+    models.py          10 SQLAlchemy models (9 workflow tables + scheduler_settings)
+    migrate.py         startup migration for older databases
     schemas.py         request validation (Pydantic)
     serializers.py     ORM to JSON
     security.py        bcrypt + JWT

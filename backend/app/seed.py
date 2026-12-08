@@ -119,6 +119,7 @@ def seed(db: Session) -> None:
     upcoming = [(0, 0, 0), (0, 1, 0), (0, 2, 1), (1, 3, 0), (2, 1, 0), (3, 2, 0), (3, 4, 1),
                 (4, 5, 1), (5, 0, 0), (6, 3, 0), (6, 1, 1), (7, 4, 0)]
     booked: dict = {}
+    patient_busy: dict = {}  # patient id -> [(start, end)], so no demo patient is double booked
     for di, pi, ahead in upcoming:
         doc, pat = doctors[di], patients[pi]
         working = {a.day_of_week for a in doc.availability}
@@ -133,8 +134,13 @@ def seed(db: Session) -> None:
         first = min((a for a in doc.availability if a.day_of_week == day.weekday()),
                     key=lambda a: a.start_time)
         n = booked.get((doc.id, day), 0)
-        booked[(doc.id, day)] = n + 1
         start = datetime.combine(day, first.start_time) + timedelta(minutes=30 * n)
+        busy = patient_busy.setdefault(pat.id, [])
+        while any(start < e and start + timedelta(minutes=30) > s for s, e in busy):
+            n += 1  # the patient already has a visit then: take this doctor's next half hour
+            start = datetime.combine(day, first.start_time) + timedelta(minutes=30 * n)
+        booked[(doc.id, day)] = n + 1
+        busy.append((start, start + timedelta(minutes=30)))
         created = now - timedelta(hours=rng.randint(6, 70))
         req = AppointmentRequest(
             patient_id=pat.id, specialty_id=doc.specialty_id, preferred_date=day,
