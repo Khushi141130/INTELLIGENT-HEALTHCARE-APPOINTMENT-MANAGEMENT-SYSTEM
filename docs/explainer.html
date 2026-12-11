@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeevan HealthCare Explained</title>
+<meta name="claude:search" content="A narrated, video-style walkthrough of a healthcare appointment web app, explaining its frontend, backend, database, scheduling engine and tests in plain words. Press play to hear each chapter read aloud with captions while a diagram lights up the part being described. Below the player is a cheat sheet of every tool used. Also called a beginner's guide, architecture explainer or code tour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: calm, friendly, plain words for a beginner
+   IDEA a video player: a stage, captions, a chapter timeline, play and pause
+   PICTURE the request route (browser, Vite, FastAPI, engine, database) lighting up per chapter, a dot travelling it
+   COLOUR the app's own navy stage, brand blue #1D63D6, score colours sky #38BDF8 and teal #2DD4BF, white page
+   TYPE Manrope throughout, the app's own face
+   LAYOUT player full width at top, chapter list beside it on laptops and under it on phones; cheat sheet below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06142a);--ink:light-dark(#0b1a33,#e8f0ff);--mute:light-dark(#4a5d7c,#9db8e4);--line:light-dark(#d9e3f2,#1c3560);--panel:light-dark(#eef5ff,#0a2142);--brand:#1d63d6;--sky:#38bdf8;--teal:#2dd4bf;--u:#6ea8ff;--stage:#06142a;--stage2:#0e2c55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0;max-width:62ch}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.meta{color:var(--mute);font-size:14px;white-space:nowrap}
+.player{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+.screen{background:var(--stage);color:#e8f0ff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 #ffffff14 inset}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:22px 18px 8px;position:relative}
+.st{position:relative;text-align:center;padding:0 4px;transition:opacity .4s}
+.st .box{margin:0 auto;width:min(100%,128px);border-radius:14px;padding:12px 6px 10px;background:var(--stage2);border:1.5px solid #1f4a8a;transition:background .4s,border-color .4s,transform .4s}
+.st b{display:block;font-size:14px;line-height:1.2}
+.st small{display:block;font-size:12px;color:#9db8e4;line-height:1.3;margin-top:3px}
+.st svg{width:28px;height:28px;display:block;margin:0 auto 6px;stroke:#86b6ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.st.on .box{background:#17428a;border-color:var(--sky);transform:translateY(-3px)}
+.st.on svg{stroke:#fff}
+.st.dim{opacity:.38}
+.st:not(:last-child)::after{content:"";position:absolute;top:44px;right:-10%;width:20%;height:2px;background:#1f4a8a}
+.flow .st:not(:last-child)::after{background:linear-gradient(90deg,#1f4a8a 0 30%,var(--sky) 30% 55%,#1f4a8a 55%);background-size:300% 100%;animation:run 1.4s linear infinite}
+@keyframes run{from{background-position:100% 0}to{background-position:0 0}}
+.ports{display:flex;justify-content:space-around;font-size:12px;color:#9db8e4;padding:0 18px 4px}
+.scene{padding:14px 22px 6px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;flex:1;align-items:start}
+.chap{font-size:13px;color:var(--sky);font-weight:700;margin:0}
+.scene h3{font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.02em;margin:4px 0 10px}
+.like{background:#0b2545;border:1px solid #1f4a8a;border-radius:12px;padding:10px 12px;font-size:15px;color:#d9e8ff}
+.like strong{color:var(--teal)}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.part{background:#0e2c55;border-radius:10px;padding:9px 11px;border-left:3px solid var(--u)}
+.part:nth-child(3n+2){border-left-color:var(--sky)}.part:nth-child(3n){border-left-color:var(--teal)}
+.part b{display:block;font-size:14px}.part span{display:block;font-size:13px;color:#b7d3ff;line-height:1.35}
+.part code{font-size:12px;color:#86b6ff;overflow-wrap:anywhere}
+.score{display:flex;height:16px;border-radius:8px;overflow:hidden;background:#0b2545;margin:10px 0 6px}
+.score i{display:block;height:100%}
+.cap{margin:8px 22px 0;min-height:4.8em;font-size:17px;line-height:1.5;color:#fff;background:#00000040;border-radius:10px;padding:10px 14px}
+.cap .old{color:#9db8e4}
+.bar{height:5px;background:#0e2c55;margin:12px 0 0;cursor:pointer}
+.bar i{display:block;height:100%;width:0;background:var(--sky);transition:width .3s}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px 14px}
+button{font:inherit;font-size:15px;font-weight:700;min-height:44px;border-radius:10px;border:0;cursor:pointer;padding:0 14px;color:#fff;background:#17428a}
+button:hover{background:#184fae}
+button:focus-visible,select:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+#play{background:var(--brand);min-width:120px}
+#play:hover{background:#2a78ee}
+.ctl label{display:flex;align-items:center;gap:6px;font-size:14px;color:#b7d3ff;min-height:44px;cursor:pointer}
+.ctl input{width:18px;height:18px;accent-color:var(--sky)}
+select{font:inherit;font-size:15px;min-height:44px;border-radius:10px;background:#0e2c55;color:#fff;border:1px solid #1f4a8a;padding:0 8px}
+.time{margin-left:auto;font-size:14px;color:#9db8e4;white-space:nowrap;font-variant-numeric:tabular-nums}
+.list{border:1px solid var(--line);border-radius:18px;padding:8px;overflow:auto;max-height:640px;background:var(--bg)}
+.list button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:transparent;color:var(--ink);font-weight:600;padding:9px 10px;min-height:44px;line-height:1.3}
+.list button:hover{background:var(--panel)}
+.list button.now{background:var(--panel);color:var(--brand)}
+:root[data-theme=dark] .list button.now{color:#86b6ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .list button.now{color:#86b6ff}}
+.list em{font-style:normal;color:var(--mute);font-size:13px;width:2.2em;flex:none;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:700;border-bottom:2px solid var(--line);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+td:first-child{font-weight:700;white-space:nowrap}
+td code{font-size:13px;color:var(--brand);overflow-wrap:anywhere}
+:root[data-theme=dark] td code{color:#86b6ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) td code{color:#86b6ff}}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;background:var(--panel);white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:14px}
+.cols div{background:var(--panel);border-radius:14px;padding:14px 16px}
+.cols h3{margin:0 0 4px;font-size:18px}.cols p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.player{grid-template-columns:minmax(0,1fr)}.list{max-height:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+@media(max-width:700px){.scene{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:repeat(5,minmax(0,1fr));padding:16px 8px 6px}.st small{display:none}.st b{font-size:12px}.st svg{width:22px;height:22px}.st .box{padding:8px 2px}.st:not(:last-child)::after{top:30px}.ports{display:none}.cap{font-size:16px;margin:8px 12px 0}.scene{padding:12px 14px 4px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600;text-align:left}.stack td:first-child{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.flow .st:not(:last-child)::after{animation:none;background:var(--sky)}.st .box{transition:none}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Jeevan HealthCare, explained simply</h1>
+      <p class="lead">Press play and listen. Each chapter is read aloud with captions while the diagram lights up the part being explained. No coding knowledge needed.</p>
+    </div>
+    <p class="meta" id="total"></p>
+  </div>
+
+  <div class="player">
+    <div class="screen" id="screen">
+      <div class="route" id="route"></div>
+      <div class="ports"><span>your screen</span><span>port 5173</span><span>port 8000</span><span>pure Python</span><span>one file</span></div>
+      <div class="scene">
+        <div>
+          <p class="chap" id="chap"></p>
+          <h3 id="title"></h3>
+          <div class="like" id="like"></div>
+        </div>
+        <div class="parts" id="parts"></div>
+      </div>
+      <div class="cap" id="cap" aria-live="polite"></div>
+      <div class="bar" id="bar" title="Overall progress"><i id="fill"></i></div>
+      <div class="ctl">
+        <button id="prev" aria-label="Previous chapter">&#9664;&#9664;</button>
+        <button id="play">&#9654; Play</button>
+        <button id="next" aria-label="Next chapter">&#9654;&#9654;</button>
+        <label><input type="checkbox" id="voice" checked> Voice</label>
+        <select id="speed" aria-label="Speed"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option></select>
+        <span class="time" id="time"></span>
+      </div>
+    </div>
+    <nav class="list" id="list" aria-label="Chapters"></nav>
+  </div>
+  <p class="note">Voice uses your browser's built-in reader. If you hear nothing, untick Voice: the captions then advance on their own.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>The three parts in one sentence each</h2>
+  <div class="cols">
+    <div><h3>Frontend: what you see</h3><p>React pages in your browser. Buttons, forms, cards and charts. Folder <code>frontend/</code>.</p></div>
+    <div><h3>Backend: what does the work</h3><p>FastAPI in Python. Checks who you are, runs the rules and the engine, saves results. Folder <code>backend/</code>.</p></div>
+    <div><h3>Database: where it is kept</h3><p>One SQLite file with 10 tables. File <code>backend/khushi_healthcare.db</code>.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Cheat sheet: every tool in the project</h2>
+  <p class="lead" style="margin-bottom:14px">If the professor points at any name, this is what it is and where it lives.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Tool</th><th>Part</th><th>What it does, in plain words</th><th>Where</th></tr></thead>
+    <tbody id="tools"></tbody>
+  </table></div>
+</div></section>
+
+<script>
+{
+const ICON = {
+  browser:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
+  vite:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  api:'<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>',
+  brain:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+  db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'
+};
+const ST = [['browser','React page','in the browser'],['vite','Vite','passes /api on'],['api','FastAPI','the backend'],['brain','Engine','scheduler.py'],['db','SQLite','the database']];
+
+const S = [
+ {t:'The big idea',on:[0,1,2,3,4],like:'Like a <strong>restaurant</strong>: the frontend is the dining room, the backend is the kitchen, the database is the pantry.',
+  parts:[['Patient','asks for a visit'],['Doctor','sets hours, accepts or rejects'],['Administrator','runs the scheduler, oversees everything'],['Your laptop','everything runs locally']],
+  say:['Jeevan HealthCare is a website where patients ask for doctor appointments, and the computer suggests the best time slot.','Think of it like a restaurant.','The frontend is the dining room: what people see and click.','The backend is the kitchen: where the real work happens, out of sight.','The database is the pantry, where everything is stored.','Three kinds of people use it: patients, doctors, and one administrator.','Everything runs on your own laptop.']},
+ {t:'One click, start to finish',on:[0,1,2,3,4],flow:1,like:'Like an <strong>order</strong> going from your table to the kitchen and the plate coming back.',
+  parts:[['1. Browser','you press Submit request'],['2. Vite :5173','forwards anything starting /api'],['3. FastAPI :8000','checks you and your data'],['4. Engine','picks a slot if needed'],['5. SQLite','saves it'],['6. Back','the screen updates']],
+  say:['Let us follow one click.','A patient presses Submit request in the browser, on a page built with React.','The request goes to Vite on port 5173, which forwards anything starting with /api to the backend on port 8000.','The backend, FastAPI, checks who you are and whether the data makes sense.','If a slot must be chosen, it asks the scheduling engine.','Then it saves the result in the SQLite database file.','The answer travels back the same road, and the screen updates, usually in a few milliseconds.']},
+ {t:'Frontend: React',on:[0],like:'Like <strong>Lego</strong>: small bricks (components) snap together into bigger bricks, and bricks into whole pages.',
+  parts:[['React 18','builds the screens','frontend/src'],['20 pages','sign-in, register, 4 patient, 5 doctor, 9 admin','src/pages/'],['Components','shared pieces like the recommendation card','src/components/'],['JSX','HTML-like code inside JavaScript','*.jsx files']],
+  say:['The frontend is written in JavaScript using React, version 18.','React builds a page from small reusable pieces called components, like Lego bricks.','A button is a brick. The recommendation card is a bigger brick. A whole page is a brick made of bricks.','This project has 20 pages: sign in, register, 4 patient pages, 5 doctor pages, and 9 admin pages.','They live in frontend/src/pages, and the shared pieces live in frontend/src/components.']},
+ {t:'Frontend helpers',on:[0,1],like:'Like the restaurant\'s <strong>decor, signs and doors</strong>: they make the room look good and send each guest to the right place.',
+  parts:[['Vite 5','dev server and /api forwarder','vite.config.js'],['Tailwind CSS 3','styling with short class names','tailwind.config.js'],['React Router 6','one page per address, role guards','src/App.jsx'],['Recharts','draws the charts','admin pages'],['Lucide','the small icons','everywhere']],
+  say:['React has helpers.','Vite serves the website while you work and forwards /api calls to the backend.','Tailwind CSS does the styling: instead of long style files, short class names like rounded or bold go right on each element.','React Router picks the page for each web address, and keeps each role on its own pages, so a patient cannot open the admin pages.','Recharts draws the charts, and Lucide supplies the little icons.']},
+ {t:'Frontend memory and talking',on:[0,1],flow:1,like:'Like a <strong>wristband</strong> you show at the door every time you go back in.',
+  parts:[['AuthContext','remembers who is signed in','src/context/'],['ThemeContext','light or dark mode','src/context/'],['ToastContext','the little pop-up messages','src/context/'],['client.js','talks to the backend, adds the token','src/api/client.js'],['useFetch','loads data, shows loading and errors','src/hooks/useFetch.js']],
+  say:['How does the frontend remember things?','React Context is shared memory every page can read.','There are three: Auth remembers who is signed in, Theme remembers light or dark mode, and Toast shows the little pop-up messages.','One file, api/client.js, does all the talking to the backend.','Every call carries your sign-in token, like showing a wristband at the door.','A small helper called useFetch loads data and handles the loading and error states.']},
+ {t:'Backend: FastAPI',on:[2],like:'Like the kitchen\'s <strong>menu</strong>: 45 dishes (routes), each a web address that does one job.',
+  parts:[['Python 3.12','the language','backend/'],['FastAPI','the web framework','app/main.py'],['Uvicorn','the server listening on port 8000','start command'],['5 routers','auth 3, lookup 2, patient 6, doctor 11, admin 23','app/routers/'],['/docs','try every route in the browser','localhost:8000/docs']],
+  say:['Now the kitchen.','The backend is written in Python using FastAPI.','Uvicorn is the server program that listens on port 8000 and hands each request to FastAPI.','There are 45 routes, like items on a menu, each a web address that does one job.','They are split into 5 routers: auth with 3, lookup with 2, patient with 6, doctor with 11, and admin with 23.','You can see and try all of them at localhost:8000/docs.']},
+ {t:'Security at the door',on:[2],like:'Like a <strong>bouncer</strong> who checks your wristband, your ticket type and whose table you are going to.',
+  parts:[['Pydantic','rejects bad data with 422','app/schemas.py'],['bcrypt','scrambles passwords, never stored plain','app/security.py'],['JWT (PyJWT)','signed sign-in token, 8 hours','app/security.py'],['deps.py','401 no token, 403 wrong role, 404 not yours','app/deps.py']],
+  say:['Before any route runs, the request is checked.','Pydantic checks the shape of the data. If a time is missing or an email is broken, the answer is 422, meaning bad input.','Passwords are never stored as plain text: bcrypt scrambles them into a hash, like a safe that can only be compared, never opened.','When you sign in, you get a JWT token, a signed wristband that expires after 8 hours.','The file deps.py checks it on every call: no token gives 401, the wrong role gives 403, and someone else\'s record gives 404.']},
+ {t:'Database: SQLite and SQLAlchemy',on:[2,4],like:'Like a <strong>pantry with labelled shelves</strong>: 10 tables, and a translator who fetches things for the cooks.',
+  parts:[['SQLite','the whole database is one file','khushi_healthcare.db'],['SQLAlchemy 2','turns Python objects into SQL','app/models.py'],['10 tables','users, patients, doctors, specialties, availability, appointment_requests, appointments, scheduling_recommendations, audit_logs, scheduler_settings'],['Swappable','could move to PostgreSQL by changing one setting','app/config.py']],
+  say:['The pantry is SQLite: the whole database is one file, backend/khushi_healthcare.db.','SQLAlchemy is the translator. The code works with Python objects, and SQLAlchemy turns them into database language.','There are 10 tables: users, patients, doctors, specialties, availability, appointment requests, appointments, scheduling recommendations, audit logs, and scheduler settings.','The database address is just a setting, so it could move to PostgreSQL later without changing the code.']},
+ {t:'The brain: the scheduling engine',on:[3],like:'Like a <strong>head chef</strong> who first throws out anything that breaks the rules, then serves the most important order first.',
+  parts:[['1. Rules first','wrong specialty, doctor off, already booked: removed'],['2. Score','urgency, waiting, fit'],['3. Allocate','best score gets its slot, slot reserved, repeat'],['4. Explain','scores, rank, tie rule and a plain reason saved'],['Ties','older request first, then lower ID']],
+  say:['The heart of the project is backend/app/scheduler.py.','It is plain Python with no web or database code, so it is easy to test on its own.','It works in four fixed steps.','One: throw away every slot that breaks a rule, like the wrong specialty, a doctor who is off, or a time already booked.','Two: score what is left. Three: give the best slot to the highest score, reserve it, and repeat.','Four: write down why. Ties go to the older request, then the lower request number.']},
+ {t:'How the score works',on:[3],score:1,like:'Score = <strong>0.50</strong> × urgency + <strong>0.30</strong> × waiting + <strong>0.20</strong> × fit. Each part is 0 to 100.',
+  parts:[['Urgency','routine 25, soon 50, urgent 75, critical 100'],['Waiting','hours since asking, 100 after 7 days'],['Fit','close to the preferred date and early in the window'],['Example','37.5 + 13.8 + 18.4 = 69.7']],
+  say:['The score is a simple weighted sum.','Fifty percent urgency, thirty percent waiting time, and twenty percent fit with the patient\'s preferred time.','Each part is scored from 0 to 100. Urgency is 25 for routine, 50 for soon, 75 for urgent, and 100 for critical.','Waiting reaches 100 after seven days.','Take the card on the sign-in page: urgency 75 times 0.5 is 37.5, waiting 46 times 0.3 is 13.8, and fit 92 times 0.2 is 18.4.','Add them up and you get 69.7.']},
+ {t:'Staff make the final call',on:[2,4],like:'Like a <strong>manager</strong> who signs off every order, and a notebook where every change is written down.',
+  parts:[['Proposal','the engine only suggests'],['services.py','accept, reject, override, recheck','app/services.py'],['409','slot taken? refused, never double booked'],['Override','needs a written reason'],['Audit log','who did what, and when','app/audit.py']],
+  say:['A recommendation is only a proposal.','A doctor or the administrator must accept, reject, or override it.','The file services.py does these jobs, and right before saving an appointment it checks the slot again.','If someone else just took it, the answer is 409, conflict, so nobody is ever double booked.','An override needs a written reason, and every change by anyone goes into the audit log with who did it and when.']},
+ {t:'Administrator tools',on:[2,3],like:'Like the <strong>back office</strong>: the dials for the rules, and a report on where the kitchen is short of staff.',
+  parts:[['Scheduler settings','change weights with a reason, logged','SchedulerSettings.jsx'],['Capacity report','why requests cannot be placed, free doctor hours','Capacity.jsx'],['Insights','charts of the research results','Insights.jsx'],['migrate.py','updates old databases at start-up','app/migrate.py']],
+  say:['The administrator has extra screens.','Scheduler settings changes the weights, but only with a reason, and each new recommendation remembers the weights and engine version that made it.','The capacity report shows, for each specialty, why requests could not be placed and how many doctor hours are free.','Insights charts the research results.','A small file, migrate.py, updates older databases automatically when the server starts.']},
+ {t:'Proof that it works',on:[0,1,2,3,4],like:'Like <strong>health inspections</strong>: many independent checks, all passed.',
+  parts:[['pytest','22 unit tests of the engine','backend/tests/'],['Scenarios','16 hand-written known answers','datasets/scenarios/'],['Playwright','56 tests in a real browser, every role','e2e/tests/'],['Load test','50 users at once, no errors, no double booking','datasets/tools/load_test.py'],['Synthetic data','16 doctors, 150 fictional patients','datasets/clinic/']],
+  say:['How do we know it works?','22 unit tests check the engine with pytest, and 16 hand-written scenarios check known answers.','56 end-to-end tests use Playwright to drive a real browser through every role.','A load test sent up to 50 users at once and found no errors and no double bookings.','The data come from a synthetic clinic in the datasets folder: 16 doctors and 150 fictional patients, so no real patient data is ever used.']},
+ {t:'Running it on your Mac',on:[0,1,2,3,4],flow:1,like:'Like a restaurant that <strong>opens itself</strong> every morning and reopens if anything breaks.',
+  parts:[['Background service','starts at login, restarts on crash','service/'],['start-demo.sh --reset','fresh demo data before presenting','project folder'],['Open','localhost:5173'],['Logs','~/Library/Logs/JeevanHealthCare/']],
+  say:['Finally, how it runs.','A background service on your Mac starts both servers when you log in and restarts them if they crash. Its files are in the service folder.','Before a demo, start-demo.sh with --reset reloads fresh data. Then open localhost:5173.','To sum up: React shows the pages, FastAPI does the work, the engine picks the slots and explains them, and SQLite stores everything.']}
+];
+
+const TOOLS = [
+ ['React 18','Frontend','Builds every screen from small reusable pieces','frontend/src/'],
+ ['JSX','Frontend','HTML-like code written inside JavaScript files','*.jsx'],
+ ['Vite 5','Frontend','Runs the website on port 5173 and forwards /api to port 8000','frontend/vite.config.js'],
+ ['Tailwind CSS 3','Frontend','Styling with short class names; brand colours and Manrope font','frontend/tailwind.config.js'],
+ ['React Router 6','Frontend','Shows the right page for each address and blocks other roles','frontend/src/App.jsx'],
+ ['React Context','Frontend','Shared memory: signed-in user, theme, pop-up messages','frontend/src/context/'],
+ ['Recharts','Frontend','Charts on the analytics, insights and capacity pages','frontend/src/pages/admin/'],
+ ['Lucide','Frontend','The icons','frontend/src/components/'],
+ ['client.js','Frontend','The one place that calls the backend, adding the token','frontend/src/api/client.js'],
+ ['Node.js and npm','Tooling','Runs Vite and installs the frontend packages','frontend/package.json'],
+ ['Python 3.12','Backend','The backend language','backend/'],
+ ['FastAPI','Backend','Defines the 45 routes and runs them','backend/app/main.py, routers/'],
+ ['Uvicorn','Backend','The server program listening on port 8000','start command'],
+ ['Pydantic','Backend','Checks incoming data; bad input gets 422','backend/app/schemas.py'],
+ ['services.py','Backend','Confirm, reject, cancel, override; rechecks a slot (409)','backend/app/services.py'],
+ ['scheduler.py','Engine','The four steps: rules, score, allocate, explain','backend/app/scheduler.py'],
+ ['SQLAlchemy 2','Database','Lets Python code read and write the database','backend/app/models.py'],
+ ['SQLite','Database','The database, stored as one file with 10 tables','backend/khushi_healthcare.db'],
+ ['bcrypt','Security','Scrambles passwords so they are never stored plain','backend/app/security.py'],
+ ['PyJWT','Security','Creates and checks the 8-hour sign-in token','backend/app/security.py'],
+ ['deps.py','Security','401 no token, 403 wrong role, 404 not your record','backend/app/deps.py'],
+ ['Audit log','Security','Records every change: who, what, when','backend/app/audit.py'],
+ ['pytest','Testing','22 unit tests of the engine','backend/tests/'],
+ ['Playwright','Testing','56 tests that click through a real browser','e2e/tests/'],
+ ['Python scripts','Research','Synthetic clinic, baselines, sensitivity, load test','datasets/tools/'],
+ ['Matplotlib','Research','Draws the figures in the report','datasets/tools/make_figures.py'],
+ ['launchd','Your Mac','Keeps both servers running in the background','service/']
+];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const speakable = (t) => t.replace(/localhost:(\d+)/g, 'localhost $1').replace(/--reset/g, 'dash dash reset').replace(/\.py\b/g, ' dot pie').replace(/\.js\b/g, ' dot J S').replace(/\.db\b/g, ' dot D B').replace(/\.sh\b/g, ' dot S H').replace(/_/g, ' underscore ').replace(/\//g, ' slash ').replace(/\bJWT\b/g, 'J W T');
+
+const flat = []; S.forEach((sc, i) => sc.say.forEach((_, j) => flat.push([i, j])));
+const words = S.reduce((n, sc) => n + sc.say.join(' ').split(/\s+/).length, 0);
+const fmt = (sec) => `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}`;
+$('total').textContent = `${S.length} chapters, about ${Math.round(words / 140)} minutes`;
+
+$('route').innerHTML = ST.map(([ic, b, s]) => `<div class="st"><div class="box"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[ic]}</svg><b>${b}</b><small>${s}</small></div></div>`).join('');
+$('list').innerHTML = S.map((sc, i) => `<button data-i="${i}"><em>${i + 1}</em><span>${esc(sc.t)}</span></button>`).join('');
+$('tools').innerHTML = TOOLS.map(([a, b, c, d]) => `<tr><td data-l="Tool">${esc(a)}</td><td data-l="Part"><span class="tag">${esc(b)}</span></td><td data-l="What it does">${esc(c)}</td><td data-l="Where"><code>${esc(d)}</code></td></tr>`).join('');
+
+let i = 0, s = 0, playing = false, run = 0, timer = null;
+const synth = window.speechSynthesis;
+let voice = null;
+const pickVoice = () => {
+  try {
+    const v = synth ? synth.getVoices() : [];
+    voice = v.find((x) => /en-(US|GB|IN)/i.test(x.lang) && /Samantha|Google|Natural|Daniel|Karen/i.test(x.name)) || v.find((x) => /^en/i.test(x.lang)) || null;
+  } catch (e) { voice = null; }
+};
+if (synth) { pickVoice(); synth.onvoiceschanged = pickVoice; } else { $('voice').checked = false; $('voice').disabled = true; }
+
+function drawScene() {
+  const sc = S[i];
+  $('chap').textContent = `Chapter ${i + 1} of ${S.length}`;
+  $('title').textContent = sc.t;
+  $('like').innerHTML = sc.like;
+  let parts = sc.parts.map(([n, w, f]) => `<div class="part"><b>${esc(n)}</b><span>${esc(w)}</span>${f ? `<code>${esc(f)}</code>` : ''}</div>`).join('');
+  if (sc.score) parts = `<div style="grid-column:1/-1"><div class="score" role="img" aria-label="Score bar: 37.5 urgency, 13.8 waiting, 18.4 fit, total 69.7"><i style="width:37.5%;background:var(--u)"></i><i style="width:13.8%;background:var(--sky)"></i><i style="width:18.4%;background:var(--teal)"></i></div></div>` + parts;
+  $('parts').innerHTML = parts;
+  document.querySelectorAll('.st').forEach((el, k) => { el.classList.toggle('on', sc.on.includes(k)); el.classList.toggle('dim', !sc.on.includes(k)); });
+  $('route').classList.toggle('flow', !!sc.flow);
+  document.querySelectorAll('.list button').forEach((b, k) => { b.classList.toggle('now', k === i); if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+}
+function drawCap() {
+  const sc = S[i];
+  $('cap').innerHTML = sc.say.map((t, k) => k < s ? '' : k === s ? `<span>${esc(t)}</span>` : '').join('') || '';
+  const done = flat.findIndex(([a, b]) => a === i && b === s);
+  $('fill').style.width = `${(done / flat.length) * 100}%`;
+  const left = flat.slice(done).reduce((n, [a, b]) => n + S[a].say[b].split(/\s+/).length, 0);
+  $('time').textContent = `${fmt(left / 140 * 60 / Number($('speed').value))} left`;
+}
+function stopAll() { run++; clearTimeout(timer); try { synth && synth.cancel(); } catch (e) {} }
+function advance() {
+  s++;
+  if (s >= S[i].say.length) { i++; s = 0; if (i >= S.length) { i = S.length - 1; s = S[i].say.length - 1; setPlaying(false); $('fill').style.width = '100%'; $('time').textContent = 'Finished'; return; } drawScene(); }
+  speakNow();
+}
+function timed(id, text) {
+  const ms = Math.max(2200, text.split(/\s+/).length * 430 / Number($('speed').value));
+  timer = setTimeout(() => { if (id === run && playing) advance(); }, ms);
+}
+function speakNow() {
+  drawCap();
+  if (!playing) return;
+  const id = ++run, text = S[i].say[s];
+  if ($('voice').checked && synth) {
+    try {
+      const u = new SpeechSynthesisUtterance(speakable(text));
+      if (voice) u.voice = voice;
+      u.rate = 0.95 * Number($('speed').value);
+      u.onend = () => { if (id === run && playing) setTimeout(() => { if (id === run && playing) advance(); }, 250); };
+      u.onerror = (e) => { if (id === run && playing && e.error !== 'interrupted' && e.error !== 'canceled') timed(id, text); };
+      synth.speak(u);
+    } catch (e) { timed(id, text); }
+  } else timed(id, text);
+}
+function setPlaying(on) {
+  playing = on;
+  $('play').innerHTML = on ? '&#10074;&#10074; Pause' : '&#9654; Play';
+  if (on) speakNow(); else stopAll();
+}
+function jump(n) { stopAll(); i = Math.max(0, Math.min(S.length - 1, n)); s = 0; drawScene(); drawCap(); if (playing) speakNow(); }
+
+$('play').addEventListener('click', () => setPlaying(!playing));
+$('prev').addEventListener('click', () => jump(s > 0 ? i : i - 1));
+$('next').addEventListener('click', () => jump(i + 1));
+$('list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) jump(Number(b.dataset.i)); });
+$('voice').addEventListener('change', () => { if (playing) { stopAll(); speakNow(); } });
+$('speed').addEventListener('change', () => { drawCap(); if (playing) { stopAll(); speakNow(); } });
+$('bar').addEventListener('click', (e) => { const r = $('bar').getBoundingClientRect(); const k = Math.floor((e.clientX - r.left) / r.width * flat.length); const [a, b] = flat[Math.max(0, Math.min(flat.length - 1, k))]; stopAll(); i = a; s = b; drawScene(); drawCap(); if (playing) speakNow(); });
+document.addEventListener('keydown', (e) => {
+  if (e.target.closest('select,input')) return;
+  if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); setPlaying(!playing); }
+  if (e.key === 'ArrowRight') jump(i + 1);
+  if (e.key === 'ArrowLeft') jump(i - 1);
+});
+window.addEventListener('pagehide', stopAll);
+
+drawScene(); drawCap();
+}
+</script>
+</body>
+</html>

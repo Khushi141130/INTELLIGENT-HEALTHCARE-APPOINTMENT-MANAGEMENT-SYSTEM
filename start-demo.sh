@@ -18,6 +18,19 @@ fail() { printf '\n\033[1;31m%s\033[0m\n' "$*"; exit 1; }
 [ -x "$PY" ] || fail "backend/.venv is missing. Run: cd backend && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt"
 [ -d "$ROOT/frontend/node_modules" ] || fail "frontend/node_modules is missing. Run: cd frontend && npm install"
 
+# If the background service (service/install-service.sh) is installed, it already runs both servers.
+if launchctl print "gui/$(id -u)/com.jeevanhealthcare.api" >/dev/null 2>&1; then
+  if [ "${1:-}" = "--reset" ]; then
+    say "Reloading the Khushi Clinic data (a backup goes to backend/backups/)"
+    "$PY" "$ROOT/datasets/tools/load_dataset.py" --reset
+    launchctl kickstart -k "gui/$(id -u)/com.jeevanhealthcare.api"
+    until curl -fs "http://localhost:$WEB_PORT/api/health" >/dev/null 2>&1; do sleep 1; done
+  fi
+  say "The background service is running the app: http://localhost:$WEB_PORT"
+  open "http://localhost:$WEB_PORT" 2>/dev/null || true
+  exit 0
+fi
+
 for port in $API_PORT $WEB_PORT; do
   if lsof -nP -iTCP:$port -sTCP:LISTEN >/dev/null 2>&1; then
     fail "Port $port is already in use, so the app may already be running. Open http://localhost:$WEB_PORT, or stop the other server first."

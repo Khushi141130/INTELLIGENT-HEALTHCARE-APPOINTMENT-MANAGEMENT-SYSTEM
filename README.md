@@ -8,6 +8,10 @@ Explainable, priority based appointment scheduling for clinics. Patients request
 
 **For a live demo:** `./start-demo.sh --reset` reloads the clinic data, starts both servers, and opens http://localhost:5173. The 3-minute demo script is in [DEMO.md](DEMO.md).
 
+**See the database:** `./show-database.sh` opens a read-only explorer for `backend/khushi_healthcare.db` at http://localhost:8090 (tables, rows as a table or JSON, columns, foreign keys, SELECT queries). Standard library only.
+
+**Always on (macOS):** `service/install-service.sh` installs both servers as LaunchAgents that start at login and restart if they crash; `service/uninstall-service.sh` removes them.
+
 For a first-time setup, use two terminals. Python 3.10+ and Node 18+.
 
 ```bash

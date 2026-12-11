@@ -4,9 +4,20 @@ Jeevan HealthCare, the CS 687 capstone demo for the ARS Capstone Symposium. The 
 
 All data are synthetic. Passwords and emails are in [ACCOUNTS.md](ACCOUNTS.md).
 
+## 0. The app runs on its own
+
+The app is installed as a background service on this Mac. Both servers start when you log in and restart by themselves within seconds if they crash, so you don't need to keep a Terminal window open. Just open http://localhost:5173.
+
+| To | Run |
+|---|---|
+| Install the service (done once) | `service/install-service.sh` |
+| Remove it | `service/uninstall-service.sh` |
+| Restart both servers | `launchctl kickstart -k gui/$(id -u)/com.jeevanhealthcare.api` (and `...web`) |
+| Read the logs | `tail ~/Library/Logs/JeevanHealthCare/api.log` |
+
 ## 1. Fifteen minutes before
 
-Open Terminal and run one command:
+Open Terminal and run one command. With the service installed, it reloads the data and restarts the API. Without it, it starts both servers:
 
 ```bash
 cd ~/Desktop/Capstone/khushi-healthcare && ./start-demo.sh --reset
@@ -48,6 +59,7 @@ Each one takes under a minute, signed in as **Administrator**.
 | Weights are an audited setting (R1) | Scheduler settings | Press the **Urgency-heavy** preset. The right panel shows what those weights did in the sensitivity runs. Saving needs a reason and is logged. Don't save during the demo, or the later cards will use the new weights. |
 | Capacity before weights (R2) | Capacity | Blocked requests grouped by specialty and reason, beside free provider hours for the next 14 days. A dry run: nothing is booked. |
 | Double-booking guard | Recommendations | If **Confirm** says "This slot was taken by another appointment", that is the 409 recheck at work. Reject that recommendation and run the scheduler again. |
+| The database itself | Terminal | Run `./show-database.sh`. It opens http://localhost:8090: all 10 tables with row counts, rows as a table or as JSON documents, each table's columns and links, and example queries such as **Proof: no double bookings** and **Proof: passwords are hashed**. It is read-only and safe while the app runs. |
 | Security rules | Any page | Sign in as a patient and type `/admin` in the address bar: the app sends the patient back to their own pages. Even if the page were reached, every admin API call checks the role and returns 403. |
 
 ## 4. Show the tests live (code walkthrough)
@@ -73,6 +85,7 @@ cd ~/Desktop/Capstone/khushi-healthcare/e2e && npx playwright test
 | Problem | Fix |
 |---|---|
 | "Port 8000 is already in use" | The app is already running. Open http://localhost:5173. If it doesn't load, run `lsof -ti tcp:8000,5173 \| xargs kill`, then start again. |
+| Sign-in says "The server ran into a problem" | The API isn't running. Run `service/install-service.sh` again, or check `~/Library/Logs/JeevanHealthCare/api.log`. |
 | Sign-in shows "Internal Server Error" | The disk is probably full. Free a few GB, then restart. |
 | The page is blank or keeps loading | Check that the Terminal window running `start-demo.sh` is still open, and reload the page. |
 | The servers won't start at all | Switch to slide 6 and the screenshots in Appendix C of the report (`docs/screenshots/`). |
